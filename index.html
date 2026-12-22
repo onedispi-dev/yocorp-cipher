@@ -1,0 +1,2891 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <title>YoCorp Cipher — The Stele of Cerberus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=TDo7Cgftg9FPmesGOZ2MKKLryRvVrujtovcNDdxI99K6Y-J24sihiElschR9G3snGzlc9Xgvh4TSx5FrutsNImORg5mudRkvrmKk0G40DHNThDcOzts5ox4ZbckJ6TTlWaGxfwo4xqc-HWwl9_wwkArKlnExKG70M_tmPzkyRF6uzBnUwBu0mJHombwZtjbMZYuKYJUlixwU02uVplWFDFOD11SRb-138g9uyyg5cCCHi7hDpljZuw4P43pndFtwUyBIDyglggCoog3IFQI2UeXjiRZOP71dJZX79JW92bJTeshw_4k3TEYQNEwXP7Yx" charset="UTF-8"></script><style>
+    :root {
+      --bg-void: #0a0906;
+      --bg-base: #110e05;
+      --bg-surface: #18140d;
+      --bg-surface-2: #211c12;
+      --bg-hover: rgba(232, 199, 123, 0.085);
+      --gold: #e8c77b;
+      --gold-bright: #f7e4b2;
+      --gold-soft: #c9a65b;
+      --gold-bronze: #5c4513;
+      --gold-dim: rgba(232, 199, 123, 0.16);
+      --border: rgba(232, 199, 123, 0.22);
+      --border-strong: rgba(232, 199, 123, 0.45);
+      --text: #f3ecdd;
+      --text-soft: #cfc2a6;
+      --text-muted: #988a6d;
+      --ok: #7cd49c;
+      --warn: #e8b563;
+      --err: #e87b7b;
+      --font-ui: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-modal: 0 28px 80px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(232, 199, 123, 0.26);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 75% 42% at 50% -6%, rgba(232, 199, 123, 0.14), transparent 70%),
+        radial-gradient(circle at 8% 35%, rgba(92, 69, 19, 0.20), transparent 42%),
+        radial-gradient(circle at 92% 75%, rgba(92, 69, 19, 0.18), transparent 45%),
+        linear-gradient(180deg, #0c0a05 0%, #141109 45%, #0b0905 100%);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0e0c07; }
+    ::-webkit-scrollbar-thumb { background: #3f3112; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #5c4513; }
+
+    /* ==================== SPLASH SCREEN (YoSplash.html theme) ==================== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(90deg, #110e05 0%, #5c4513 20%, #e8c77b 50%, #5c4513 80%, #110e05 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #splash-screen svg {
+      width: 100%;
+      max-width: 540px;
+      max-height: 76vh;
+      height: auto;
+      filter: drop-shadow(0 6px 24px rgba(10, 10, 10, 0.25));
+    }
+
+    #splash-screen .logo-text {
+      opacity: 0;
+    }
+    #splash-screen.playing .logo-text {
+      animation: ycFadeIn 0.8s ease-out 0.15s forwards;
+    }
+
+    #splash-screen .branch {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+    }
+    #splash-screen.playing .branch {
+      animation: ycDrawLine 1.15s ease-in-out 0.45s forwards;
+    }
+
+    #splash-screen .node {
+      opacity: 0;
+    }
+    #splash-screen.playing .node {
+      animation: ycFadeIn 0.35s ease-in-out 1.45s forwards;
+    }
+
+    #splash-screen .eye-group {
+      transform: scale(0.6, 0);
+      transform-origin: 400px 220px;
+    }
+    #splash-screen.playing .eye-group {
+      animation: ycOpenEye 0.75s cubic-bezier(0.25, 1, 0.5, 1) 1.55s forwards;
+    }
+
+    .splash-hint {
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(10, 10, 10, 0.65);
+      border: 1px solid rgba(232, 199, 123, 0.35);
+      color: var(--gold-bright);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(4px);
+    }
+
+    .splash-hint:hover {
+      background: rgba(10, 10, 10, 0.85);
+    }
+
+    @keyframes ycFadeIn { to { opacity: 1; } }
+    @keyframes ycDrawLine { to { stroke-dashoffset: 0; } }
+    @keyframes ycOpenEye { to { transform: scale(0.4, 0.4); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(232, 199, 123, 0.48); }
+      100% { box-shadow: 0 0 0 12px rgba(232, 199, 123, 0); }
+    }
+
+    /* ==================== LAYOUT SHELL ==================== */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Decorative gold top bar matching YoSplash */
+    .stele-top-ribbon {
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, #5c4513 18%, #e8c77b 50%, #5c4513 82%, transparent 100%);
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    /* ==================== HEADER ==================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(18, 15, 9, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2d220a 0%, #5c4513 48%, #e8c77b 100%);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(232, 199, 123, 0.22);
+      transition: transform 0.25s ease;
+    }
+
+    .brand:hover .brand-mark {
+      transform: scale(1.06);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--gold-bright);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: #0e0b06;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, rgba(92, 69, 19, 0.85), rgba(232, 199, 123, 0.25));
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(232, 199, 123, 0.4);
+    }
+
+    .nav-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(232, 199, 123, 0.14);
+      color: var(--gold);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 9, 6, 0.72);
+      color: var(--text-soft);
+      transition: all 0.2s ease;
+    }
+
+    .status-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--gold-bright);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      flex-shrink: 0;
+    }
+    .status-dot.live {
+      background: var(--ok);
+      box-shadow: 0 0 8px rgba(124, 212, 156, 0.65);
+    }
+    .status-dot.error {
+      background: var(--err);
+      box-shadow: 0 0 8px rgba(232, 123, 123, 0.6);
+    }
+    .status-dot.syncing {
+      background: var(--gold);
+      animation: pulseGold 1s infinite;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface-2);
+      color: var(--text);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #2a2315;
+      color: var(--gold-bright);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c7a24f 0%, #e8c77b 50%, #c7a24f 100%);
+      color: #120e05;
+      border-color: #f3dc9f;
+      box-shadow: 0 4px 16px rgba(232, 199, 123, 0.22);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(135deg, #d6b15c 0%, #f7e4b2 50%, #d6b15c 100%);
+      color: #0a0803;
+      border-color: #fff2cc;
+      transform: translateY(-1px);
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+    }
+
+    .btn .spin-icon {
+      display: inline-block;
+    }
+    .btn.loading .spin-icon {
+      animation: spin 0.9s linear infinite;
+    }
+
+    /* ==================== NOTICE BANNER ==================== */
+    .connect-banner {
+      margin-top: 14px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(92, 69, 19, 0.32), rgba(24, 20, 13, 0.85));
+      border: 1px dashed rgba(232, 199, 123, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .connect-banner strong {
+      color: var(--gold-bright);
+    }
+
+    .connect-banner.hidden {
+      display: none;
+    }
+
+    /* ==================== BRANCH CHIPS & CONTROLS ==================== */
+    .controls-wrap {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .branch-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .branch-chip {
+      border: 1px solid var(--border);
+      background: rgba(18, 15, 9, 0.72);
+      color: var(--text-soft);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+
+    .branch-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--gold-bright);
+    }
+
+    .branch-chip.active {
+      background: linear-gradient(135deg, rgba(92, 69, 19, 0.9), rgba(232, 199, 123, 0.25));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(232, 199, 123, 0.18);
+    }
+
+    .branch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chip-count {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      background: rgba(15, 12, 7, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232, 199, 123, 0.12);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      padding: 2px 6px;
+      display: none;
+    }
+    .search-clear.show { display: inline-block; }
+    .search-clear:hover { color: var(--gold); }
+
+    .select-input {
+      padding: 9px 12px;
+      background: rgba(15, 12, 7, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-soft);
+      outline: none;
+      cursor: pointer;
+    }
+    .select-input:focus { border-color: var(--gold); }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(15, 12, 7, 0.85);
+      color: var(--text-soft);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: all 0.18s ease;
+    }
+    .toggle-btn:hover { border-color: var(--border-strong); color: var(--gold-bright); }
+    .toggle-btn.active {
+      background: rgba(232, 199, 123, 0.16);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: rgba(15, 12, 7, 0.85);
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .view-switch button.active {
+      background: rgba(232, 199, 123, 0.18);
+      color: var(--gold-bright);
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      padding: 0 2px;
+    }
+
+    .meta-strip strong { color: var(--gold); }
+
+    /* ==================== MINIMAL TABLE VIEW ==================== */
+    .table-card {
+      margin-top: 10px;
+      background: rgba(19, 16, 10, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .cipher-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .cipher-table thead th {
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      background: linear-gradient(180deg, rgba(92, 69, 19, 0.34), rgba(24, 20, 12, 0.92));
+      border-bottom: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    .cipher-table tbody tr {
+      border-bottom: 1px solid rgba(232, 199, 123, 0.09);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .cipher-table tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    .cipher-table tbody tr:hover {
+      background: var(--bg-hover);
+    }
+
+    .cipher-table tbody tr:hover td:first-child {
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+
+    .cipher-table tbody tr.newly-added {
+      animation: pulseGold 1.4s ease 2;
+      background: rgba(232, 199, 123, 0.14);
+    }
+
+    .cipher-table td {
+      padding: 13px 16px;
+      vertical-align: middle;
+    }
+
+    .col-idx {
+      width: 52px;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .col-cipher {
+      width: 28%;
+      min-width: 170px;
+    }
+
+    .cipher-word {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .col-origin {
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .origin-text {
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    body.quiz-hide-origin .origin-text {
+      filter: blur(6px);
+      opacity: 0.48;
+      user-select: none;
+    }
+
+    body.quiz-hide-origin tr:hover .origin-text,
+    body.quiz-hide-origin .word-card:hover .origin-text {
+      filter: none;
+      opacity: 1;
+    }
+
+    .col-branch {
+      width: 150px;
+    }
+
+    .branch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid currentColor;
+      background: rgba(0, 0, 0, 0.28);
+      letter-spacing: 0.02em;
+    }
+
+    .col-actions {
+      width: 84px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .row-speak {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 7px;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .row-speak:hover {
+      border-color: var(--border);
+      background: rgba(232, 199, 123, 0.12);
+      color: var(--gold-bright);
+    }
+
+    .row-chevron {
+      color: var(--gold-bronze);
+      font-size: 16px;
+      margin-left: 4px;
+      transition: transform 0.15s ease, color 0.15s ease;
+      display: inline-block;
+    }
+
+    tr:hover .row-chevron {
+      color: var(--gold);
+      transform: translateX(3px);
+    }
+
+    /* ==================== CARD GRID VIEW ==================== */
+    .cards-grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .word-card {
+      background: linear-gradient(160deg, rgba(28, 23, 14, 0.92), rgba(15, 12, 7, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .word-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bronze), var(--gold), var(--gold-bronze), transparent);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .word-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    }
+    .word-card:hover::before { opacity: 1; }
+
+    .word-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .word-card .cipher-word { font-size: 19px; }
+    .word-card .origin-text { color: var(--text-soft); font-size: 13.5px; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      color: var(--gold);
+      margin: 0 0 6px;
+      font-size: 19px;
+    }
+
+    /* ==================== TOPOLOGY VIEW ==================== */
+    .topology-wrap {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .topo-section {
+      background: rgba(18, 15, 9, 0.86);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .topo-sec-header {
+      padding: 12px 18px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      background: linear-gradient(90deg, rgba(92, 69, 19, 0.45), rgba(24, 20, 12, 0.92));
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .topo-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1.5fr auto;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 18px;
+      border-bottom: 1px solid rgba(232, 199, 123, 0.09);
+    }
+    .topo-row:last-child { border-bottom: none; }
+    .topo-row:hover { background: var(--bg-hover); }
+
+    .topo-desig {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .topo-origin {
+      color: var(--text-soft);
+      font-size: 13.5px;
+    }
+    .topo-cipher {
+      font-family: var(--font-serif);
+      color: var(--gold-bright);
+      font-style: italic;
+      font-size: 14.5px;
+    }
+    .topo-note {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -6px;
+    }
+
+    /* ==================== MODALS ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(6, 5, 3, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(165deg, #1b170f 0%, #110e07 100%);
+      border-radius: 16px;
+      box-shadow: var(--shadow-modal);
+      overflow: hidden;
+      animation: modalIn 0.22s ease-out;
+      position: relative;
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #110e05 0%, #5c4513 20%, #e8c77b 50%, #5c4513 80%, #110e05 100%);
+    }
+
+    .modal-sm { max-width: 580px; }
+    .modal-md { max-width: 720px; }
+
+    .modal-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .detail-word-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 6px 0 4px;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .detail-origin {
+      font-size: 16px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .modal-close {
+      border: 1px solid var(--border);
+      background: rgba(10, 9, 6, 0.55);
+      color: var(--text-soft);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* 2-Column Side-by-Side Detail Layout */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .detail-pane {
+      background: rgba(11, 9, 5, 0.62);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pane-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(232, 199, 123, 0.18);
+    }
+
+    .nuance-content {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text-soft);
+      white-space: pre-line;
+    }
+
+    .note-box {
+      margin-top: auto;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(92, 69, 19, 0.22);
+      border-left: 3px solid var(--gold);
+      font-size: 12.5px;
+      color: var(--gold-bright);
+    }
+
+    .note-box span {
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .quote-stage {
+      position: relative;
+      padding: 14px 16px 14px 20px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, rgba(92, 69, 19, 0.18), rgba(14, 11, 6, 0.72));
+      border-left: 3px solid var(--gold);
+    }
+
+    .quote-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .cipher-hl {
+      color: var(--gold-bright);
+      font-weight: 700;
+      font-style: italic;
+      background: rgba(232, 199, 123, 0.16);
+      padding: 0 4px;
+      border-radius: 4px;
+      border-bottom: 1px solid rgba(232, 199, 123, 0.55);
+    }
+
+    .quote-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quote-vi-box {
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      background: rgba(25, 21, 13, 0.85);
+      border: 1px solid rgba(232, 199, 123, 0.16);
+      color: var(--text-soft);
+      font-size: 14px;
+      line-height: 1.65;
+      transition: all 0.2s ease;
+    }
+
+    .quote-vi-box.masked {
+      cursor: pointer;
+      text-align: center;
+      color: var(--gold);
+      border-style: dashed;
+      border-color: rgba(232, 199, 123, 0.35);
+      user-select: none;
+    }
+
+    .quote-vi-box.masked:hover {
+      background: rgba(92, 69, 19, 0.24);
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(12, 10, 6, 0.65);
+    }
+
+    .nav-pos {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==================== FORMS ==================== */
+    .token-box {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(92, 69, 19, 0.28), rgba(14, 11, 6, 0.88));
+      border: 1px solid rgba(232, 199, 123, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .token-box.shake {
+      animation: shakeX 0.38s ease;
+      border-color: var(--err);
+    }
+
+    .token-box.ready {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 1px rgba(124, 212, 156, 0.25);
+    }
+
+    .token-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .token-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .token-status {
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.4);
+      color: var(--text-muted);
+    }
+    .token-status.ok {
+      background: rgba(124, 212, 156, 0.16);
+      color: var(--ok);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+    }
+
+    .form-field label .req {
+      color: var(--gold);
+    }
+
+    .input-ctrl, .textarea-ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      background: rgba(9, 7, 4, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    .input-ctrl:focus, .textarea-ctrl:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(232, 199, 123, 0.12);
+    }
+
+    .textarea-ctrl {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.55;
+    }
+
+    .inline-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-row input {
+      accent-color: var(--gold);
+      width: 15px;
+      height: 15px;
+    }
+
+    .form-alert {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      display: none;
+    }
+    .form-alert.show { display: block; }
+    .form-alert.err {
+      background: rgba(232, 123, 123, 0.12);
+      border: 1px solid rgba(232, 123, 123, 0.45);
+      color: #ffb8b8;
+    }
+    .form-alert.warn {
+      background: rgba(232, 181, 99, 0.12);
+      border: 1px solid rgba(232, 181, 99, 0.45);
+      color: #ffe2a8;
+    }
+    .form-alert.ok {
+      background: rgba(124, 212, 156, 0.12);
+      border: 1px solid rgba(124, 212, 156, 0.4);
+      color: #b7f0ca;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer-oath {
+      margin-top: auto;
+      padding-top: 32px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-oath::before {
+      content: '';
+      display: block;
+      width: 180px;
+      height: 1px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg, transparent, var(--gold-bronze), var(--gold), var(--gold-bronze), transparent);
+      opacity: 0.7;
+    }
+
+    .footer-oath span {
+      display: block;
+      margin-top: 4px;
+      font-style: normal;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: rgba(232, 199, 123, 0.55);
+    }
+
+    /* ==================== TOAST ==================== */
+    #toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(20, 16, 10, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-bright);
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: modalIn 0.2s ease-out;
+    }
+    .toast.err { border-color: var(--err); color: #ffc5c5; }
+    .toast.ok { border-color: var(--ok); color: #ccf5db; }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 820px) {
+      .detail-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .topo-row { grid-template-columns: 1fr; gap: 4px; }
+      .col-branch { display: none; }
+      .col-idx { width: 38px; padding-right: 6px; }
+    }
+
+    @media (max-width: 600px) {
+      .app-shell { padding: 12px 12px 36px; }
+      .topbar { padding: 10px 12px; top: 6px; }
+      .brand-title { font-size: 16px; }
+      .detail-word-title { font-size: 26px; }
+      .modal-header, .modal-body, .modal-footer { padding: 16px; }
+      .status-pill .status-label { display: none; }
+      .cipher-table td, .cipher-table thead th { padding: 11px 10px; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== SPLASH SCREEN (Kế thừa YoSplash.html) ==================== -->
+  <div id="splash-screen" title="Nhấp để bỏ qua">
+    <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="YoCorp Stele Emblem">
+      <g stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Nhánh Trái -->
+        <path class="branch" d="M 320 450 L 360 450 L 375 435 L 375 340 L 260 225 L 260 170" />
+        <path class="branch" d="M 350 450 L 375 450 L 388 435 L 388 320 L 290 220 L 290 140" />
+        <path class="branch" d="M 370 450 L 390 450 L 398 435 L 398 300 L 340 240 L 340 150" />
+        <path class="branch" d="M 305 270 L 275 270 L 230 225 L 230 190" />
+        <path class="branch" d="M 325 385 L 305 385 L 265 345" />
+        <!-- Nhánh Phải -->
+        <path class="branch" d="M 480 450 L 440 450 L 425 435 L 425 340 L 540 225 L 540 170" />
+        <path class="branch" d="M 450 450 L 425 450 L 412 435 L 412 320 L 510 220 L 510 140" />
+        <path class="branch" d="M 430 450 L 410 450 L 402 435 L 402 300 L 460 240 L 460 150" />
+        <path class="branch" d="M 495 270 L 525 270 L 570 225 L 570 190" />
+        <path class="branch" d="M 475 385 L 495 385 L 535 345" />
+      </g>
+      <g fill="#0a0a0a">
+        <circle class="node" cx="260" cy="170" r="7" />
+        <circle class="node" cx="290" cy="140" r="7" />
+        <circle class="node" cx="340" cy="150" r="7" />
+        <circle class="node" cx="230" cy="190" r="7" />
+        <circle class="node" cx="265" cy="345" r="7" />
+        <circle class="node" cx="540" cy="170" r="7" />
+        <circle class="node" cx="510" cy="140" r="7" />
+        <circle class="node" cx="460" cy="150" r="7" />
+        <circle class="node" cx="570" cy="190" r="7" />
+        <circle class="node" cx="535" cy="345" r="7" />
+      </g>
+      <g class="eye-group">
+        <path d="M 270 220 Q 400 110 530 220 Q 400 330 270 220 Z" fill="none" stroke="#0a0a0a" stroke-width="18" />
+        <path d="M 400 145 Q 430 220 400 295 Q 370 220 400 145 Z" fill="#0a0a0a" />
+      </g>
+      <text x="400" y="540" text-anchor="middle" font-size="75" font-weight="bold" font-family="Segoe UI, sans-serif" fill="#0a0a0a" class="logo-text">YoCorp</text>
+    </svg>
+    <button type="button" class="splash-hint" id="skip-splash-btn">Nhấp để vào kho mật mã →</button>
+  </div>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div class="app-shell">
+    <div class="stele-top-ribbon"></div>
+
+    <header class="topbar">
+      <div class="brand" id="replay-splash-btn" title="Nhấp để xem lại Splash Art YoCorp">
+        <div class="brand-mark">
+          <svg width="26" height="26" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 50 Q50 18 88 50 Q50 82 12 50 Z" stroke="#0a0a0a" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M50 28 Q60 50 50 72 Q40 50 50 28 Z" fill="#0a0a0a"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">YoCorp Cipher</div>
+          <div class="brand-sub">The Stele of Cerberus</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Chuyển mục">
+        <button class="nav-tab active" data-tab="words" id="tab-words">
+          <span>Kho Từ Vựng</span>
+          <span class="nav-count" id="nav-words-count">115</span>
+        </button>
+        <button class="nav-tab" data-tab="topology" id="tab-topology">
+          <span>Topology</span>
+          <span class="nav-count" id="nav-topo-count">10</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <button type="button" class="status-pill" id="status-btn" title="Nhấp để cấu hình link Google Apps Script">
+          <span class="status-dot" id="status-dot"></span>
+          <span class="status-label" id="status-text">Bản lưu sẵn</span>
+        </button>
+        <button type="button" class="btn" id="sync-btn" title="Tải dữ liệu mới nhất từ Google Sheets">
+          <span class="spin-icon">↻</span> Đồng bộ
+        </button>
+        <button type="button" class="btn btn-gold" id="add-btn">
+          + Thêm từ
+        </button>
+        <button type="button" class="btn btn-icon" id="settings-btn" title="Cài đặt & Kết nối Sheet">⚙</button>
+      </div>
+    </header>
+
+    <!-- Gợi ý dán link /exec lần đầu -->
+    <div class="connect-banner" id="connect-banner">
+      <div>
+        <strong>Đang chạy chế độ ngoại tuyến (115 từ nhúng sẵn):</strong>
+        Bấm từ bất kỳ để test ngay. Khi sẵn sàng, dán link <code>/exec</code> từ Apps Script để đồng bộ trực tiếp với <strong>YoCorp_Cipher_DB</strong>.
+      </div>
+      <button type="button" class="btn" id="banner-connect-btn">Cắm link /exec →</button>
+    </div>
+
+    <!-- ============ SECTION: KHO TỪ VỰNG ============ -->
+    <main id="view-words">
+      <section class="controls-wrap">
+        <div class="branch-bar" id="branch-bar"></div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Tìm từ vựng, nghĩa gốc, ngữ cảnh... (phím /)" />
+            <button type="button" class="search-clear" id="search-clear" title="Xóa tìm kiếm">×</button>
+          </div>
+
+          <select id="sort-select" class="select-input" title="Sắp xếp danh sách">
+            <option value="sheet">Thứ tự Sheet</option>
+            <option value="az">Từ A → Z</option>
+            <option value="za">Từ Z → A</option>
+            <option value="branch">Nhóm theo nhánh</option>
+          </select>
+
+          <button type="button" class="toggle-btn" id="quiz-toggle-btn" title="Làm mờ cột Nghĩa gốc để tự nhẩm nhớ">
+            <span>👁</span> Ẩn nghĩa
+          </button>
+
+          <div class="view-switch" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" id="view-table-btn" class="active" title="Xem dạng bảng tối giản">Bảng</button>
+            <button type="button" id="view-cards-btn" title="Xem dạng thẻ">Thẻ</button>
+          </div>
+        </div>
+
+        <div class="meta-strip">
+          <div id="result-summary">Hiển thị <strong>115</strong> / 115 mật mã</div>
+          <div>Nhấp vào bất kỳ dòng nào để bung <strong>Ngữ cảnh &amp; Sắc thái</strong> + <strong>Văn thoại</strong></div>
+        </div>
+      </section>
+
+      <div class="table-card" id="table-container">
+        <table class="cipher-table">
+          <thead>
+            <tr>
+              <th class="col-idx">#</th>
+              <th class="col-cipher">Từ vựng (Cipher)</th>
+              <th class="col-origin">Nghĩa gốc (Origin)</th>
+              <th class="col-branch">Nhánh</th>
+              <th class="col-actions">Nghe</th>
+            </tr>
+          </thead>
+          <tbody id="words-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="cards-grid hidden" id="cards-container"></div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <h3>Không tìm thấy mật mã nào</h3>
+        <p>Thử đổi từ khóa hoặc chọn lại nhánh <strong>Tất cả</strong> nhé.</p>
+      </div>
+    </main>
+
+    <!-- ============ SECTION: TOPOLOGY ============ -->
+    <section id="view-topology" class="topology-wrap hidden"></section>
+
+    <footer class="footer-oath">
+      “Thou watchest the mortal coil... and We watch over thee.”
+      <span>— ABYSSAL_OATH.TXT · YOCORP MULTIVERSE STELE</span>
+    </footer>
+  </div>
+
+  <!-- ==================== DETAIL MODAL (2 CỘT: NGỮ CẢNH | VĂN THOẠI) ==================== -->
+  <div class="modal-backdrop" id="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-word">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="branch-badge" id="detail-branch-badge"></span>
+          <h2 class="detail-word-title" id="detail-word">—</h2>
+          <div class="detail-origin" id="detail-origin">—</div>
+        </div>
+        <div class="inline-row">
+          <button type="button" class="btn btn-icon" id="detail-speak-word" title="Phát âm từ vựng">🔊</button>
+          <button type="button" class="btn btn-icon" id="detail-copy-btn" title="Sao chép thẻ từ">📋</button>
+          <button type="button" class="modal-close" id="detail-close" title="Đóng (Esc)">×</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="detail-grid">
+          <!-- Cột Trái: Ngữ cảnh & Sắc thái -->
+          <div class="detail-pane">
+            <div class="pane-label">
+              <span>Ngữ cảnh &amp; Sắc thái</span>
+            </div>
+            <div class="nuance-content" id="detail-nuance">—</div>
+            <div class="note-box hidden" id="detail-note-box">
+              <span>Ghi chú:</span><span id="detail-note-text" style="color:var(--gold-bright);font-weight:400;"></span>
+            </div>
+          </div>
+
+          <!-- Cột Phải: Văn thoại -->
+          <div class="detail-pane">
+            <div class="pane-label">
+              <span>Văn thoại “Nêm Gia Vị”</span>
+              <span style="font-size:10.5px;color:var(--text-muted);letter-spacing:0.06em;">CERBERUS LORE</span>
+            </div>
+            <div class="quote-stage">
+              <p class="quote-en" id="detail-quote-en">—</p>
+            </div>
+            <div class="quote-controls">
+              <button type="button" class="btn" id="detail-speak-quote">🔊 Nghe câu thoại</button>
+              <button type="button" class="btn" id="detail-toggle-vi">👁 Ẩn bản dịch</button>
+            </div>
+            <div class="quote-vi-box" id="detail-quote-vi" title="Nhấp để hiện/ẩn bản dịch tiếng Việt">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="detail-prev">← Từ trước</button>
+        <div class="nav-pos" id="detail-pos">1 / 115 · Phím ← → chuyển từ · Esc đóng</div>
+        <button type="button" class="btn" id="detail-next">Từ tiếp theo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD WORD MODAL (CÓ QUÉT ẤN TÍN THẺ TỪ) ==================== -->
+  <div class="modal-backdrop" id="add-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <h2 class="detail-word-title" id="add-modal-title" style="font-size:24px;margin:0;">+ Khắc Mật Mã Mới</h2>
+          <div class="hint-text" style="margin-top:4px;">Dữ liệu sẽ được ghi thẳng vào dòng cuối tab <strong>Kho_Tu_Vung</strong> trên Google Sheets.</div>
+        </div>
+        <button type="button" class="modal-close" id="add-close" title="Đóng (Esc)">×</button>
+      </div>
+
+      <form class="modal-body" id="add-form">
+        <!-- Ô Quét Ấn Tín vật lý -->
+        <div class="token-box" id="token-box">
+          <div class="token-header">
+            <div class="token-title">🗝 Ấn Tín Xác Thực (Thẻ từ / WRITE_TOKENS)</div>
+            <span class="token-status" id="token-status">Chưa nạp ấn tín</span>
+          </div>
+          <div class="inline-row">
+            <input type="password" id="field-token" class="input-ctrl" autocomplete="off"
+              placeholder="Chạm thẻ từ quét vào đây hoặc nhập mã ghi... (tự nhảy ô khi thẻ bắn Enter)" />
+            <button type="button" class="btn btn-icon" id="toggle-token-vis" title="Hiện/Ẩn mã">👁</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:8px;">
+            <label class="check-row">
+              <input type="checkbox" id="remember-token" />
+              Ghi nhớ ấn tín trên máy này (tiện lần sau khỏi quét lại)
+            </label>
+            <span class="hint-text">Tắt tạm Unikey nếu quét thẻ nhanh bị rớt số</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="field-branch">Nhánh (Branch) <span class="req">*</span></label>
+            <select id="field-branch" class="input-ctrl"></select>
+          </div>
+
+          <div class="form-field hidden" id="custom-branch-wrap">
+            <label for="field-custom-branch">Tên nhánh mới <span class="req">*</span></label>
+            <input type="text" id="field-custom-branch" class="input-ctrl" placeholder="Ví dụ: Epoch, Oath, Relic..." />
+          </div>
+
+          <div class="form-field">
+            <label for="field-cipher">Từ vựng (Cipher) <span class="req">*</span></label>
+            <input type="text" id="field-cipher" class="input-ctrl" placeholder="Ví dụ: Monolith" required />
+          </div>
+
+          <div class="form-field full">
+            <label for="field-origin">Nghĩa gốc (Origin) <span class="req">*</span></label>
+            <input type="text" id="field-origin" class="input-ctrl" placeholder="Ví dụ: Khối đá nguyên khối / Bia đá cổ" required />
+          </div>
+
+          <div class="form-field full">
+            <label for="field-nuance">Ngữ cảnh &amp; Sắc thái (Nuance)</label>
+            <textarea id="field-nuance" class="textarea-ctrl" placeholder="Giải thích sắc thái dùng từ, khác biệt với từ gần nghĩa, họ từ..."></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="field-quote-en">Văn thoại tiếng Anh (Quote_EN)</label>
+            <textarea id="field-quote-en" class="textarea-ctrl" style="min-height:64px;" placeholder="The monolith stood unyielding against a thousand winters."></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="field-quote-vi">Bản dịch tiếng Việt (Quote_VI)</label>
+            <textarea id="field-quote-vi" class="textarea-ctrl" style="min-height:64px;" placeholder="Khối đá nguyên khối đứng sừng sững bất khuất qua ngàn mùa đông."></textarea>
+          </div>
+
+          <div class="form-field full">
+            <label for="field-note">Ghi chú thêm (Note)</label>
+            <input type="text" id="field-note" class="input-ctrl" placeholder="Ví dụ: Họ từ, mẹo chính tả, nhánh gốc..." />
+          </div>
+        </div>
+
+        <div class="form-alert" id="add-alert"></div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn hidden" id="add-force-dup">Vẫn nạp (cho phép trùng)</button>
+        <div style="flex:1;"></div>
+        <button type="button" class="btn" id="add-cancel">Hủy</button>
+        <button type="submit" form="add-form" class="btn btn-gold" id="add-submit">Lưu vào Google Sheets</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop" id="settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 class="detail-word-title" id="settings-title" style="font-size:22px;margin:0;">⚙ Kết nối &amp; Tùy chỉnh</h2>
+          <div class="hint-text" style="margin-top:4px;">Lưu cục bộ trên trình duyệt — không lộ mã khóa lên file HTML.</div>
+        </div>
+        <button type="button" class="modal-close" id="settings-close" title="Đóng">×</button>
+      </div>
+
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="form-field">
+          <label for="setting-api-url">URL Ứng dụng web Google Apps Script (đuôi <code>/exec</code>)</label>
+          <input type="url" id="setting-api-url" class="input-ctrl" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec" />
+          <div class="hint-text">Chỉ chấp nhận HTTPS dạng <code>https://script.google.com/macros/s/.../exec</code> (lấy trong Apps Script → <strong>Triển khai</strong> → <strong>Quản lý các bản triển khai</strong>).</div>
+        </div>
+
+        <div class="form-field">
+          <label for="setting-read-token">Read Token (chỉ điền nếu đệ có bật <code>READ_TOKEN</code> trong Mã.gs)</label>
+          <input type="password" id="setting-read-token" class="input-ctrl" placeholder="Mặc định để trống" />
+        </div>
+
+        <div class="form-field">
+          <label for="setting-voice">Giọng đọc tiếng Anh (Web Speech API)</label>
+          <select id="setting-voice" class="input-ctrl">
+            <option value="en-US">Anh – Mỹ (en-US)</option>
+            <option value="en-GB">Anh – Anh (en-GB)</option>
+          </select>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;padding-top:4px;border-top:1px solid var(--border);">
+          <label class="check-row">
+            <input type="checkbox" id="setting-splash" />
+            Hiện hiệu ứng Splash Art YoCorp mỗi khi mở file mới
+          </label>
+          <label class="check-row">
+            <input type="checkbox" id="setting-hide-vi" />
+            Mặc định ẩn bản dịch tiếng Việt khi mở khung Văn thoại
+          </label>
+        </div>
+
+        <div class="form-alert" id="settings-alert"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
+          <button type="button" class="btn" id="export-json-btn">⬇ Xuất JSON sao lưu</button>
+          <button type="button" class="btn" id="reset-seed-btn">↺ Khôi phục bản gốc (115 từ)</button>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn" id="settings-cancel">Đóng</button>
+        <button type="button" class="btn btn-gold" id="settings-save">Lưu &amp; Đồng bộ ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <!-- DỮ LIỆU GỐC NHÚNG SẴN (115 TỪ + 10 MỤC TOPOLOGY) -->
+  <script id="seed-data" type="application/json">{"words": [{"row": 2, "branch": "Ramification", "cipher": "Perspective", "origin": "Góc nhìn / Bối cảnh", "nuance": "Dùng khi bàn về quan điểm cá nhân hoặc cách nhìn nhận một sự việc từ vị trí khác nhau.", "quote_en": "From a mortal's perspective, a century is a lifetime; to the Gatekeeper, it is merely a blink.", "quote_vi": "Từ góc nhìn phàm nhân, một thế kỷ là cả đời người; với Người Gác Cổng, đó chỉ là cái chớp mắt.", "note": ""}, {"row": 3, "branch": "Ramification", "cipher": "Millennium", "origin": "Thiên niên kỷ", "nuance": "Khoảng thời gian 1.000 năm (số nhiều: millennia). Thường dùng trong lịch sử, sử thi.", "quote_en": "The seal has held for a millennium, yet the whispers beneath the stele never ceased.", "quote_vi": "Phong ấn đã trụ vững suốt một thiên niên kỷ, nhưng tiếng thì thầm dưới tấm bia chưa từng dứt.", "note": "Số nhiều: millennia"}, {"row": 4, "branch": "Ramification", "cipher": "Ancient", "origin": "Cổ đại", "nuance": "Chỉ vật hoặc tri thức cực kỳ xưa cũ, thường mang màu sắc bí ẩn hoặc quyền năng bị lãng quên.", "quote_en": "Do not touch those ancient runes unless you are ready to pay their price.", "quote_vi": "Đừng chạm vào những cổ tự đó trừ khi đệ đã sẵn sàng trả giá.", "note": ""}, {"row": 5, "branch": "Ramification", "cipher": "Perish", "origin": "Diệt vong / Bỏ mạng", "nuance": "Trang trọng, văn chương hơn die; dùng cho sự sụp đổ của cả đế chế hoặc cái chết bi tráng.", "quote_en": "Empires rise in glory and perish in ash, yet the Stele remembers all.", "quote_vi": "Các đế chế trỗi dậy trong vinh quang rồi diệt vong trong tro tàn, nhưng Tấm Bia ghi nhớ tất cả.", "note": ""}, {"row": 6, "branch": "Ramification", "cipher": "Remain", "origin": "Còn lại / Ở lại / Giữ nguyên", "nuance": "Trang trọng hơn stay; dùng khi một thứ tồn tại bền bỉ sau biến cố, bám trụ vị trí canh gác, hoặc duy trì trạng thái bất biến (remain unbroken). Dạng số nhiều remains còn chỉ tàn tích hoặc di cốt cổ.", "quote_en": "Kingdoms crumble to dust and names fade from memory, yet the Stele remains—and so must its Gatekeeper.", "quote_vi": "Các vương quốc vụn vỡ thành cát bụi và danh tính phai nhòa khỏi ký ức, nhưng Tấm Bia vẫn ở lại—và Người Gác Cổng của nó cũng phải vậy.", "note": "Số nhiều: remains (tàn tích/di cốt)"}, {"row": 7, "branch": "Ramification", "cipher": "Endure", "origin": "Bền bỉ / Chịu đựng", "nuance": "Nhấn mạnh khả năng bám trụ, chịu đựng gian khổ qua thời gian dài mà không gục ngã.", "quote_en": "Pain is fleeting, brother. Only those who endure the dark will witness the dawn.", "quote_vi": "Nỗi đau chỉ là thoáng qua thôi đệ. Chỉ kẻ bền bỉ vượt qua bóng tối mới thấy được bình minh.", "note": ""}, {"row": 8, "branch": "Ramification", "cipher": "Exhaustion", "origin": "Sự kiệt sức / Kiệt quệ / Cạn kiệt", "nuance": "Danh từ diễn tả mức độ suy kiệt hoàn toàn cả thể xác lẫn tinh thần (nặng hơn tiredness hay fatigue, kiểu collapse from exhaustion = ngã gục vì kiệt sức). Nghĩa mở rộng: sự cạn sạch tài nguyên, dự trữ hoặc mana. Lưu ý thêm chữ s để đúng chính tả (ex-haus-tion); cùng họ từ có động từ exhaust (làm kiệt sức / dùng cạn) và cặp tính từ exhausted (bị kiệt sức) – exhausting (gây kiệt sức).", "quote_en": "Even the strongest shield falters under relentless exhaustion, little brother—when your breath grows shallow and every bone aches, remember why you swore to endure.", "quote_vi": "Ngay cả tấm khiên vững chãi nhất cũng phải chao đảo trước sự kiệt quệ không ngừng nghỉ, tiểu đệ ạ—khi hơi thở đệ trở nên nông và từng khớp xương đau buốt, hãy nhớ lấy lý do đệ đã thề sẽ bền bỉ trụ lại.", "note": ""}, {"row": 9, "branch": "Ramification", "cipher": "Prosperity", "origin": "Thịnh vượng", "nuance": "Sự giàu có, phồn vinh của một vùng đất, vương quốc hoặc sự nghiệp.", "quote_en": "They traded their freedom for an age of false prosperity.", "quote_vi": "Họ đã đánh đổi tự do để lấy một kỷ nguyên thịnh vượng giả tạo.", "note": ""}, {"row": 10, "branch": "Ramification", "cipher": "Desperation", "origin": "Sự tuyệt vọng", "nuance": "Trạng thái cùng đường khiến người ta dám làm liều (act out of desperation).", "quote_en": "In sheer desperation, the alchemist broke the final taboo.", "quote_vi": "Trong cơn tuyệt vọng tột cùng, nhà giả kim đã phá vỡ điều cấm kỵ cuối cùng.", "note": ""}, {"row": 11, "branch": "Ramification", "cipher": "Descent", "origin": "Suy tàn / Đi xuống", "nuance": "Chỉ sự sa sút, suy tàn của một thế lực, hoặc hành trình bước xuống vực sâu (descent into madness).", "quote_en": "The chronicle marks the descent of the golden dynasty into endless night.", "quote_vi": "Biên niên sử ghi lại sự suy tàn của vương triều hoàng kim vào màn đêm vô tận.", "note": ""}, {"row": 12, "branch": "Ramification", "cipher": "Discipline", "origin": "Khuôn mẫu / Kỷ luật", "nuance": "Sự rèn luyện nghiêm khắc hoặc hệ thống quy tắc giữ cho tâm trí/tổ chức không sụp đổ.", "quote_en": "Talent sparks the flame, but discipline keeps the blade sharp.", "quote_vi": "Tài năng thắp lên ngọn lửa, nhưng kỷ luật mới giữ cho lưỡi kiếm luôn sắc bén.", "note": "Bảng gốc: Descipline"}, {"row": 13, "branch": "Ramification", "cipher": "Tragic", "origin": "Bi thảm", "nuance": "Dùng cho câu chuyện, số phận hoặc sai lầm gây đau thương sâu sắc.", "quote_en": "The most tragic heroes are those who save everyone except themselves.", "quote_vi": "Những anh hùng bi thảm nhất là kẻ cứu được tất cả mọi người, trừ chính bản thân họ.", "note": ""}, {"row": 14, "branch": "Ramification", "cipher": "Hence", "origin": "Từ giờ trở đi / Do đó", "nuance": "Trang trọng; vừa chỉ mốc thời gian tương lai (from hence), vừa dùng thay therefore trong văn viết.", "quote_en": "Hence, no soul shall cross this threshold without bearing the mark of Cerberus.", "quote_vi": "Từ giờ trở đi, không linh hồn nào được bước qua ngưỡng cửa này nếu thiếu ấn ký của Cerberus.", "note": ""}, {"row": 15, "branch": "Ramification", "cipher": "Dedicated", "origin": "Hiến dâng / Đề tặng / Tận tụy", "nuance": "Dùng khi dâng trọn đời mình cho lý tưởng, hoặc đề tặng một tác phẩm cho ai đó.", "quote_en": "This blade is dedicated to the silent guardians who fell before the gate.", "quote_vi": "Thanh kiếm này xin hiến dâng cho những người vệ binh thầm lặng đã ngã xuống trước cổng.", "note": ""}, {"row": 16, "branch": "Ramification", "cipher": "Devote", "origin": "Cống hiến / Hiến dâng / Dành trọn", "nuance": "Động từ trang trọng chỉ việc tự nguyện dốc toàn bộ tâm trí, thời gian hoặc cả sinh mạng cho một sứ mệnh hay lý tưởng cao cả (devote oneself to).", "quote_en": "To guard the Stele is not a mere duty—you must devote your entire soul to the watch until the final star goes dark.", "quote_vi": "Canh giữ Tấm Bia không chỉ là một nhiệm vụ đơn thuần—đệ phải hiến dâng trọn vẹn linh hồn mình cho việc gác cổng cho tới khi ngôi sao cuối cùng vụt tắt.", "note": ""}, {"row": 17, "branch": "Ramification", "cipher": "Coincidence", "origin": "Sự trùng hợp", "nuance": "Hai sự kiện xảy ra ngẫu nhiên cùng lúc mà không có sự sắp đặt trước.", "quote_en": "Meeting you at the crossroads of the Void was no mere coincidence.", "quote_vi": "Gặp đệ tại ngã tư Hư Không tuyệt đối không phải là sự trùng hợp ngẫu nhiên.", "note": ""}, {"row": 18, "branch": "Ramification", "cipher": "Forbidden", "origin": "Bị cấm đoán", "nuance": "Chỉ kiến thức, vùng đất hoặc phép thuật bị nghiêm cấm tuyệt đối.", "quote_en": "The forbidden archives hold truths that could shatter the mortal mind.", "quote_vi": "Kho lưu trữ cấm chứa đựng những sự thật có thể làm vụn vỡ tâm trí phàm nhân.", "note": ""}, {"row": 19, "branch": "Ramification", "cipher": "Dexterity", "origin": "Sự linh hoạt / Khéo léo", "nuance": "Sự nhanh nhẹn của đôi tay hoặc sự nhạy bén trong xử lý tình huống (rất quen thuộc trong game RPG).", "quote_en": "With blinding dexterity, the rogue disarmed the trap before the dust settled.", "quote_vi": "Với sự khéo léo chớp nhoáng, gã đạo tặc gỡ bẫy trước cả khi bụi kịp lắng xuống.", "note": ""}, {"row": 20, "branch": "Ramification", "cipher": "Tranquil", "origin": "Yên bình / Tĩnh lặng", "nuance": "Mô tả không gian mặt nước, tâm trí hoặc bầu không khí thanh bình, không gợn sóng.", "quote_en": "Beneath the tranquil surface of the lake sleeps a leviathan.", "quote_vi": "Bên dưới mặt hồ yên bình kia là một thủy quái đang say ngủ.", "note": ""}, {"row": 21, "branch": "Ramification", "cipher": "Beyond", "origin": "Vượt xa / Phía bên kia", "nuance": "Chỉ giới hạn không gian, thời gian hoặc tầm hiểu biết vượt ngoài mức thông thường.", "quote_en": "What lies beyond the veil of stars is not meant for mortal eyes.", "quote_vi": "Những gì nằm phía bên kia bức màn sao không dành cho đôi mắt phàm trần.", "note": ""}, {"row": 22, "branch": "Ramification", "cipher": "Void", "origin": "Hư Không / Khoảng trống", "nuance": "Vùng không gian trống rỗng tuyệt đối, hoặc cảm giác trống trải sâu thẳm trong tâm hồn.", "quote_en": "Stare too long into the Void, and the Void will start staring back.", "quote_vi": "Nhìn chằm chằm vào Hư Không quá lâu, và Hư Không sẽ bắt đầu nhìn lại ngươi.", "note": ""}, {"row": 23, "branch": "Creation", "cipher": "Ancestor", "origin": "Tổ tiên", "nuance": "Chỉ những thế hệ đi trước trong dòng tộc hoặc nền văn minh; trái nghĩa với descendant.", "quote_en": "We carry the blood of our ancestors, and with it, their unfinished vows.", "quote_vi": "Ta mang dòng máu của tổ tiên, và cùng với đó là những lời thề chưa trọn.", "note": "Nhánh gốc: Ramification"}, {"row": 24, "branch": "Creation", "cipher": "Descendant", "origin": "Hậu duệ", "nuance": "Danh từ chỉ con cháu đời sau (descendant dùng đuôi -ant cho danh từ, -ent cho tính từ).", "quote_en": "You are the last descendant of the Gatekeepers; the key belongs to you.", "quote_vi": "Ngươi là hậu duệ cuối cùng của các Người Gác Cổng; chiếc chìa khóa thuộc về ngươi.", "note": "Bảng gốc: Descendent; Nhánh gốc: Ramification"}, {"row": 25, "branch": "Creation", "cipher": "Choir", "origin": "Dàn hợp xướng", "nuance": "Nhóm người cùng hát (thường ở nhà thờ hoặc bản nhạc giao hưởng hoành tráng).", "quote_en": "Listen closely—the choir of the fallen echoes whenever the Abyssal Gate opens.", "quote_vi": "Nghe kỹ đi—dàn hợp xướng của những kẻ ngã xuống luôn vang vọng mỗi khi Cổng Vực Thẳm mở ra.", "note": "Nhánh gốc: Ramification"}, {"row": 26, "branch": "Creation", "cipher": "Sovereign", "origin": "Tối cao / Quân vương", "nuance": "Vừa là tính từ (quyền lực tối thượng), vừa là danh từ (bậc đế vương/chúa tể). Sắc thái rất uy nghiêm.", "quote_en": "Before the Sovereign of the Void, even gods must lower their gaze.", "quote_vi": "Trước Đấng Tối Cao của Hư Không, ngay cả thần linh cũng phải cúi đầu.", "note": "Nhánh gốc: Ramification"}, {"row": 27, "branch": "Creation", "cipher": "Rhapsody", "origin": "Khúc cuồng tưởng", "nuance": "Tác phẩm âm nhạc/thơ ca đầy cảm xúc mãnh liệt, bay bổng, đôi khi hỗn loạn đầy mê hoặc.", "quote_en": "Her battle cry sounded like a rhapsody woven from steel and thunder.", "quote_vi": "Tiếng thét xung trận của nàng nghe như một khúc cuồng tưởng dệt từ thép và sấm sét.", "note": "Nhánh gốc: Ramification"}, {"row": 28, "branch": "Creation", "cipher": "Chronicle", "origin": "Ghi chép / Biên niên sử", "nuance": "Vừa là danh từ (sử ký theo trình tự thời gian), vừa là động từ (ghi chép lại sự kiện lớn).", "quote_en": "Let us chronicle this oath in stone so time itself cannot erase it.", "quote_vi": "Hãy khắc ghi lời thề này lên đá để chính thời gian cũng không thể xóa nhòa.", "note": "Nhánh gốc: Ramification"}, {"row": 29, "branch": "Creation", "cipher": "Verse", "origin": "Vần thơ / Câu thơ", "nuance": "Một dòng hoặc khổ thơ, hoặc một đoạn trong kinh thánh/lời tiên tri cổ.", "quote_en": "Every verse of the Abyssal Oath carries a warning for the living.", "quote_vi": "Mỗi vần thơ của Lời Thề Vực Thẳm đều mang theo lời cảnh báo cho người sống.", "note": "Nhánh gốc: Essence"}, {"row": 30, "branch": "Creation", "cipher": "Tale", "origin": "Câu chuyện", "nuance": "Thường dùng cho truyện kể dân gian, truyền thuyết hoặc câu chuyện phiêu lưu (fairy tale).", "quote_en": "Gather round the fire, and I shall spin you a tale of the first ramification.", "quote_vi": "Quây quần bên đống lửa đi, ta sẽ kể cho các ngươi nghe câu chuyện về nhánh rẽ đầu tiên.", "note": "Nhánh gốc: Essence"}, {"row": 31, "branch": "Creation", "cipher": "Veil", "origin": "Che phủ / Tấm màn che", "nuance": "Danh từ: khăn voan/màn sương che phủ; Động từ: che giấu bí mật.", "quote_en": "A heavy veil of mist concealed the sanctuary from uninvited eyes.", "quote_vi": "Một tấm màn sương dày đặc đã che phủ thánh địa khỏi những ánh nhìn không mời mà đến.", "note": "Nhánh gốc: Essence"}, {"row": 32, "branch": "Creation", "cipher": "Rags", "origin": "Quần áo rách rưới / Nghèo nàn", "nuance": "Vải rách; thành ngữ from rags to riches chỉ hành trình từ nghèo khó vươn lên giàu sang.", "quote_en": "Though dressed in rags, the wanderer spoke with the cadence of royalty.", "quote_vi": "Dù khoác lên mình bộ đồ rách rưới, kẻ lãng du lại cất lời với âm điệu của bậc vương giả.", "note": "Nhánh gốc: Essence"}, {"row": 33, "branch": "Creation", "cipher": "Deity", "origin": "Vị thần", "nuance": "Từ trung tính và trang trọng chỉ thần linh nói chung (không phân biệt giới tính, hay dùng trong thần thoại).", "quote_en": "To the ancient tribes, the howling wind itself was a wrathful deity.", "quote_vi": "Với các bộ tộc cổ đại, chính cơn gió gào thét cũng là một vị thần thịnh nộ.", "note": "Nhánh gốc: Catalysis"}, {"row": 34, "branch": "Creation", "cipher": "God / Goddess", "origin": "Nam thần / Nữ thần", "nuance": "Chỉ thần linh có giới tính cụ thể; god (viết thường) dùng cho đa thần giáo, God (viết hoa) cho độc thần.", "quote_en": "Neither god nor goddess answered when the capital fell.", "quote_vi": "Chẳng nam thần hay nữ thần nào đáp lời khi kinh đô thất thủ.", "note": "Nhánh gốc: Catalysis"}, {"row": 35, "branch": "Creation", "cipher": "Nectar", "origin": "Mật hoa / Rượu thần", "nuance": "Mật ngọt trong hoa thu hút ong bướm; trong thần thoại Hy Lạp là thức uống bất tử của các vị thần.", "quote_en": "A single drop of celestial nectar can mend a shattered spirit.", "quote_vi": "Chỉ một giọt mật thần tiên cũng có thể chữa lành một linh hồn vụn vỡ.", "note": "Nhánh gốc: Catalysis"}, {"row": 36, "branch": "Creation", "cipher": "Curtain", "origin": "Tấm màn", "nuance": "Rèm cửa trong nhà hoặc tấm màn nhung sân khấu (draw the curtain = hạ màn/kết thúc).", "quote_en": "When the final curtain falls, only the true actors remain on stage.", "quote_vi": "Khi tấm màn cuối cùng hạ xuống, chỉ những diễn viên thực thụ mới ở lại trên sân khấu.", "note": "Nhánh gốc: Catalysis"}, {"row": 37, "branch": "Creation", "cipher": "Silhouette", "origin": "Hình bóng / Phom dáng", "nuance": "Bóng đen in trên nền sáng, hoặc đường nét tổng thể của trang phục/cơ thể.", "quote_en": "A lone silhouette stood motionless atop the clocktower at dusk.", "quote_vi": "Một hình bóng đơn độc đứng bất động trên đỉnh tháp đồng hồ lúc hoàng hôn.", "note": "Nhánh gốc: Catalysis"}, {"row": 38, "branch": "Creation", "cipher": "Zephyr", "origin": "Gió nhẹ (hoa mỹ)", "nuance": "Gió tây nhẹ nhàng, mang sắc thái thơ ca và cổ điển (lấy từ tên thần gió Tây Zephyrus).", "quote_en": "A gentle zephyr carried the scent of night-blooming jasmine across the courtyard.", "quote_vi": "Một làn gió nhẹ hoa mỹ mang hương nhài nở đêm băng qua khoảng sân.", "note": "Nhánh gốc: Catalysis"}, {"row": 39, "branch": "Creation", "cipher": "Breeze", "origin": "Gió nhẹ (đời thường)", "nuance": "Gió mát tự nhiên ngoài trời; cũng dùng trong thành ngữ a breeze (việc dễ như ăn bánh).", "quote_en": "With enough practice, this vocabulary list will become a breeze for you.", "quote_vi": "Luyện tập đủ nhiều thì bảng từ vựng này sẽ trở nên nhẹ tựa gió thoảng với đệ thôi.", "note": "Nhánh gốc: Catalysis"}, {"row": 40, "branch": "Creation", "cipher": "Gale", "origin": "Cuồng phong", "nuance": "Gió giật cực mạnh ngoài biển khơi hoặc cơn bão lớn (gale-force winds).", "quote_en": "Hold fast to the mast—a gale is rising from the northern abyss!", "quote_vi": "Bám chặt lấy cột buồm—một trận cuồng phong đang nổi lên từ vực thẳm phương bắc!", "note": "Nhánh gốc: Catalysis"}, {"row": 41, "branch": "Creation", "cipher": "Branch", "origin": "Cành / Nhánh", "nuance": "Cành cây, chi nhánh công ty, hoặc một nhánh rẽ trong cây kỹ năng/cốt truyện.", "quote_en": "Every choice creates a new branch in the timeline.", "quote_vi": "Mỗi lựa chọn đều tạo ra một nhánh rẽ mới trong dòng thời gian.", "note": "Nhánh gốc: Catalysis"}, {"row": 42, "branch": "Essence", "cipher": "Admire", "origin": "Chiêm ngưỡng / Ngưỡng mộ", "nuance": "Ngắm nhìn vẻ đẹp hoặc khâm phục tài năng, phẩm chất của ai đó.", "quote_en": "Even his enemies had to admire the calm precision of his swordsmanship.", "quote_vi": "Ngay cả kẻ thù cũng phải ngưỡng mộ sự chuẩn xác điềm tĩnh trong kiếm thuật của hắn.", "note": ""}, {"row": 43, "branch": "Essence", "cipher": "Admit", "origin": "Thú nhận / Cho phép vào", "nuance": "Nghĩa 1: Thừa nhận lỗi lầm/sự thật; Nghĩa 2: Cho phép ai bước vào một nơi (admit to the hall).", "quote_en": "I admit I underestimated you, young initiate—step forward and enter.", "quote_vi": "Ta thú nhận đã đánh giá thấp đệ, tân binh trẻ—bước lên và tiến vào đi.", "note": ""}, {"row": 44, "branch": "Essence", "cipher": "Absorbed", "origin": "Say mê / Bị cuốn hút / Bị hấp thụ", "nuance": "Tính từ hoặc phân từ II của absorb. Nghĩa 1: Tập trung tâm trí cao độ đến mức quên hết thế giới xung quanh (absorbed in thought/decoding). Nghĩa 2: Bị hút cạn, thẩm thấu hoặc nuốt chửng (ánh sáng, năng lượng, ký ức bị một thực thể khác thu vào bên trong).", "quote_en": "He stood so absorbed in decoding the ancient runes that he never noticed the shadows creeping closer—until the Stele itself absorbed the last spark of his torch.", "quote_vi": "Hắn đứng say mê giải mã những cổ tự đến mức chẳng hề hay biết bóng tối đang trườn tới gần—cho đến khi chính Tấm Bia hấp thụ nốt tia lửa cuối cùng trên ngọn đuốc của hắn.", "note": ""}, {"row": 45, "branch": "Essence", "cipher": "Anxious", "origin": "Lo âu / Bồn chồn / Nóng lòng", "nuance": "Tính từ diễn tả hai sắc thái tùy theo giới từ đi kèm:\n1) Lo lắng, bất an trước điều chưa chắc chắn (anxious about/for something): nhẹ hơn desperate (tuyệt vọng) và âm ỉ, nội tâm hơn scared (sợ hãi trực diện).\n2) Nóng lòng, háo hức muốn điều gì sớm xảy ra (anxious to + V / anxious for news).\nCùng họ từ: danh từ anxiety (sự lo âu) và trạng từ anxiously.", "quote_en": "You grow anxious about what waits beyond the veil, yet you are anxious to prove your worth. Calm that trembling pulse, little brother—worry blurs the blade, while patience sharpens it.", "quote_vi": "Đệ đang trở nên lo âu về những gì ẩn sau bức màn kia, thế nhưng lại nóng lòng muốn chứng minh giá trị của bản thân. Hãy trấn tĩnh nhịp mạch đang run rẩy đó đi, tiểu đệ ạ—nỗi lo làm mờ đường kiếm, còn sự kiên nhẫn mới mài sắc nó.", "note": "Họ từ: anxiety (n), anxiously (adv)"}, {"row": 46, "branch": "Essence", "cipher": "Obsession", "origin": "Cuồng si / Nỗi ám ảnh", "nuance": "Sự khao khát vượt quá giới hạn lành mạnh, chiếm trọn tâm trí ngày đêm.", "quote_en": "His search for immortality ceased to be a goal and became a lethal obsession.", "quote_vi": "Cuộc tìm kiếm sự bất tử của hắn không còn là mục tiêu mà đã hóa thành nỗi ám ảnh chết người.", "note": ""}, {"row": 47, "branch": "Essence", "cipher": "Composure", "origin": "Sự điềm tĩnh / Khả năng tự chủ", "nuance": "Danh từ không đếm được diễn tả trạng thái giữ vững tinh thần, không hoảng loạn hay để lộ cảm xúc khi chịu áp lực, cú sốc hoặc bị khiêu khích. Khác với serene (sự thanh thản tự nhiên sẵn có), composure nhấn mạnh việc tự kiềm chế và làm chủ bản thân giữa biến cố. Hay đi với các cụm: keep/maintain one's composure (giữ bình tĩnh), regain composure (lấy lại bình tĩnh), lose one's composure (mất bình tĩnh). Cùng họ từ: compose oneself (v: tự trấn tĩnh) và composed (adj: điềm đạm, vững vàng).", "quote_en": "Anyone can appear calm in a tranquil hall, little brother; true composure is forged when the Abyssal Gate cracks open and your hands refuse to tremble. Lose it for a single heartbeat, and the shadows will swallow you whole.", "quote_vi": "Ai cũng có thể tỏ ra bình thản trong một đại sảnh yên bình, tiểu đệ ạ; sự điềm tĩnh thực sự chỉ được tôi rèn khi Cổng Vực Thẳm nứt toác mà đôi tay đệ vẫn không hề run rẩy. Đánh mất nó dù chỉ một nhịp tim, bóng tối sẽ nuốt chửng đệ ngay lập tức.", "note": "Họ từ: compose oneself (v), composed (adj)"}, {"row": 48, "branch": "Essence", "cipher": "Chaos", "origin": "Hỗn loạn", "nuance": "Khoảng không gian vô định, tối tăm và hỗn độn nguyên thủy trước khi trời đất, vạn vật được tạo ra.", "quote_en": "Ultimately, the orderly splendor he pursued was merely an illusion, leaving behind a creation whose true essence was chaos.", "quote_vi": "Tựu trung lại, vẻ đẹp trật tự rực rỡ mà hắn theo đuổi chỉ là hư ảo, để lại sau cùng một tạo tác mang bản chất hỗn loạn.", "note": ""}, {"row": 49, "branch": "Essence", "cipher": "Cherish", "origin": "Trân trọng / Nâng niu / Ấp ủ", "nuance": "Dùng khi nâng niu một ký ức, mối liên kết hay hy vọng vô giá bằng cả trái tim. Khác với preserve (bảo tồn lý trí), cherish mang nặng chiều sâu cảm xúc (cherish a memory/hope).", "quote_en": "Emperors bleed for crowns that turn to ash, little brother. Cherish the memories of those who stood beside you in the dark, for they are the true essence of your strength.", "quote_vi": "Các bậc đế vương đổ máu vì những chiếc vương miện rồi cũng hóa tro tàn, tiểu đệ ạ. Hãy trân trọng ký ức về những người từng sát cánh bên đệ trong bóng tối, bởi đó mới là bản chất thực sự của sức mạnh nơi đệ.", "note": ""}, {"row": 50, "branch": "Essence", "cipher": "Desire", "origin": "Ham muốn / Khát khao", "nuance": "Trang trọng và sâu sắc hơn want; dùng cho khát vọng lớn hoặc cảm xúc mãnh liệt.", "quote_en": "Tell me, traveler: what is the deepest desire hidden within your heart?", "quote_vi": "Nói ta nghe, lữ khách: khát khao sâu thẳm nhất ẩn giấu trong tim ngươi là gì?", "note": ""}, {"row": 51, "branch": "Essence", "cipher": "Ethereal", "origin": "Thanh thoát / Siêu thực", "nuance": "Mô tả vẻ đẹp nhẹ bỗng, phi vật chất, tựa như cõi tiên chứ không thuộc trần thế.", "quote_en": "She moved with an ethereal grace, as if moonlight had taken human form.", "quote_vi": "Nàng bước đi với vẻ thanh thoát siêu thực, như thể ánh trăng đã hóa thành hình hài con người.", "note": ""}, {"row": 52, "branch": "Essence", "cipher": "Graceful", "origin": "Thanh cao / Duyên dáng", "nuance": "Chỉ chuyển động uyển chuyển, cử chỉ lịch thiệp và khí chất sang trọng.", "quote_en": "A graceful retreat is far wiser than a reckless charge.", "quote_vi": "Một cuộc rút lui thanh cao khôn ngoan hơn nhiều so với một pha lao lên liều lĩnh.", "note": ""}, {"row": 53, "branch": "Essence", "cipher": "Serene", "origin": "Tĩnh tại / Cao quý", "nuance": "Sự bình thản, thanh cao toát ra từ nội tâm vững vàng giữa giông bão.", "quote_en": "Though the citadel burned around her, the oracle's expression remained serene.", "quote_vi": "Dù thành trì bốc cháy xung quanh, thần sắc của nhà tiên tri vẫn tĩnh tại.", "note": ""}, {"row": 54, "branch": "Essence", "cipher": "Receive", "origin": "Nhận", "nuance": "Trang trọng hơn get; dùng khi đón nhận thư từ, danh hiệu, hoặc mệnh lệnh.", "quote_en": "You have received the blessing of the Stele; wield it wisely.", "quote_vi": "Đệ đã nhận được sự ban phước của Tấm Bia; hãy sử dụng nó một cách khôn ngoan.", "note": ""}, {"row": 55, "branch": "Essence", "cipher": "Deceive", "origin": "Qua mặt / Lừa dối", "nuance": "Đánh lừa bằng mưu mẹo hoặc vẻ ngoài giả tạo; hay đi cặp đối lập với receive.", "quote_en": "Shadows can deceive the eye, so trust your instincts over your sight.", "quote_vi": "Bóng tối có thể đánh lừa đôi mắt, vậy nên hãy tin trực giác hơn thị giác.", "note": ""}, {"row": 56, "branch": "Essence", "cipher": "Delicate", "origin": "Tinh xảo / Mong manh", "nuance": "Vừa chỉ vật chế tác cực kỳ tinh vi, vừa chỉ thứ dễ vỡ hoặc tình huống nhạy cảm.", "quote_en": "The balance between light and abyss is as delicate as spun glass.", "quote_vi": "Sự cân bằng giữa ánh sáng và vực thẳm mong manh như thủy tinh kéo sợi.", "note": ""}, {"row": 57, "branch": "Essence", "cipher": "Resilience", "origin": "Kiên cường / Sức bật", "nuance": "Khả năng phục hồi nhanh chóng sau tổn thương hoặc nghịch cảnh.", "quote_en": "Steel bends under heat, yet true resilience is forged in the cooling.", "quote_vi": "Thép uốn cong dưới lửa nóng, nhưng sự kiên cường thực sự được tôi rèn khi nguội lạnh.", "note": ""}, {"row": 58, "branch": "Essence", "cipher": "Patience", "origin": "Kiên nhẫn", "nuance": "Khả năng chờ đợi thời cơ mà không nóng vội hay mất bình tĩnh.", "quote_en": "A master hunter needs patience far more than speed.", "quote_vi": "Một thợ săn bậc thầy cần sự kiên nhẫn hơn tốc độ gấp bội.", "note": ""}, {"row": 59, "branch": "Essence", "cipher": "Ingenuity", "origin": "Óc sáng tạo / Tài trí", "nuance": "Sự thông minh khéo léo để giải quyết vấn đề hóc búa bằng cách ít ai ngờ tới.", "quote_en": "Lacking brute strength, the guild survived through sheer ingenuity.", "quote_vi": "Thiếu sức mạnh cơ bắp, hội đã sống sót nhờ vào óc sáng tạo thuần túy.", "note": ""}, {"row": 60, "branch": "Essence", "cipher": "Instinct", "origin": "Bản năng / Phản xạ tự nhiên / Trực giác bẩm sinh", "nuance": "Danh từ chỉ thôi thúc bẩm sinh hoặc phản ứng tức thời không cần suy tính lý trí (thường gắn với sinh tồn, chiến đấu hoặc cảm nhận nguy hiểm). Khác với intuition (trực giác thiên về linh cảm, suy đoán của tâm trí), instinct mạnh mẽ, nguyên thủy và gắn liền với hành động phản xạ. Hay đi với các cụm: by instinct / on instinct (theo bản năng), survival instinct (bản năng sinh tồn), gut instinct (linh cảm mách bảo), trust one's instincts (tin vào bản năng). Lưu ý thêm chữ c để đúng chính tả (in-stinct); cùng họ từ có instinctive (adj: thuộc bản năng) và instinctively (adv: một cách bản năng).", "quote_en": "A master blade does not wait for thought when the Void lunges. Trust your instinct, little brother—it moves faster than fear, and sharper than hesitation.", "quote_vi": "Thanh kiếm bậc thầy không chờ suy nghĩ khi Hư Không lao tới. Hãy tin vào bản năng của đệ, tiểu đệ ạ—nó nhanh hơn nỗi sợ, và sắc bén hơn cả sự ngập ngừng.", "note": "Họ từ: instinctive (adj), instinctively (adv)"}, {"row": 61, "branch": "Essence", "cipher": "Intuition", "origin": "Trực giác / Linh cảm / Sự nhạy bén nội tâm", "nuance": "Danh từ (thường không đếm được) chỉ khả năng cảm nhận, thấu hiểu sự thật hoặc tình huống ngay lập tức mà không cần suy luận logic từng bước. Khác với instinct (bản năng): instinct là phản xạ sinh tồn nguyên thủy gắn với hành động tức thời (né đòn, phản kích), còn intuition là linh cảm tinh tế trong tâm trí giúp \"đánh hơi\" thấy âm mưu, sự giả dối hay hướng đi đúng. Hay đi với các cụm: trust/follow one's intuition (tin/đi theo trực giác), by intuition (bằng trực giác), a flash of intuition (một tia linh cảm lóe lên), sharp/keen intuition (trực giác nhạy bén). Lưu ý thêm chữ n để đúng chính tả (in-tu-i-tion); cùng họ từ có intuit (v: cảm nhận bằng trực giác - ít gặp, trang trọng), intuitive (adj: thuộc trực giác / dễ nắm bắt) và intuitively (adv: một cách trực giác).", "quote_en": "Logic reads the ink upon the stone, little brother, yet intuition hears the silent lie hidden between the lines. Never ignore that quiet whisper inside your mind—it often spots the trap long before the eye does.", "quote_vi": "Lý trí đọc từng nét mực trên phiến đá, tiểu đệ ạ, thế nhưng trực giác lại nghe thấy lời dối trá thầm lặng ẩn giữa các dòng chữ. Đừng bao giờ phớt lờ tiếng thì thầm khe khẽ ấy trong tâm trí đệ—nó thường phát hiện ra chiếc bẫy từ rất lâu trước khi đôi mắt kịp nhìn thấy.", "note": "Họ từ: intuit (v), intuitive (adj), intuitively (adv)"}, {"row": 62, "branch": "Essence", "cipher": "Esteem", "origin": "Kính trọng", "nuance": "Sự tôn trọng và đánh giá cao dành cho bậc tiền bối hoặc người có đức hạnh (hold in high esteem).", "quote_en": "The elders hold the Gatekeeper in the highest esteem.", "quote_vi": "Các trưởng lão dành cho Người Gác Cổng sự kính trọng cao nhất.", "note": ""}, {"row": 63, "branch": "Essence", "cipher": "Heartfelt", "origin": "Chân thành / Tận đáy lòng", "nuance": "Tính từ mô tả cảm xúc, sự biết ơn hoặc lời thề xuất phát từ tận sâu trong tim, hoàn toàn không giả tạo hay gượng ép (heartfelt vow / gratitude).", "quote_en": "Words spoken in fear fade with the wind, little brother, yet a heartfelt oath echoes across eternity.", "quote_vi": "Những lời nói ra trong nỗi sợ rồi sẽ tan theo gió, tiểu đệ ạ, nhưng một lời thề chân thành từ tận đáy lòng sẽ vang vọng xuyên suốt cõi vĩnh hằng.", "note": ""}, {"row": 64, "branch": "Essence", "cipher": "Loyal", "origin": "Trung thành / Tận trung", "nuance": "Tính từ chỉ sự kiên định, trước sau như một với một người, lời thề hoặc lý tưởng bất chấp nghịch cảnh (loyal to the oath). Khác với faithful (thiên về đức tin hoặc sự chung thủy), loyal nhấn mạnh danh dự, sự gắn bó và hành động bảo vệ (danh từ: loyalty).", "quote_en": "Gold can buy a thousand blades, little brother, yet only a loyal heart will stand beside you when the Abyssal Gate shatters.", "quote_vi": "Vàng bạc có thể mua được cả ngàn lưỡi kiếm, tiểu đệ ạ, thế nhưng chỉ có một trái tim trung thành mới sát cánh bên đệ khi Cổng Vực Thẳm vỡ vụn.", "note": "Danh từ: loyalty"}, {"row": 65, "branch": "Essence", "cipher": "Curious", "origin": "Tò mò / Kỳ lạ", "nuance": "Nghĩa phổ biến: ham hiểu biết; nghĩa văn chương: kỳ lạ, khơi gợi sự chú ý.", "quote_en": "Be curious enough to seek the truth, yet cautious enough to survive it.", "quote_vi": "Hãy đủ tò mò để tìm kiếm sự thật, nhưng cũng đủ thận trọng để sống sót sau khi biết nó.", "note": ""}, {"row": 66, "branch": "Essence", "cipher": "Radiance", "origin": "Sự rực rỡ / Hào quang", "nuance": "Ánh sáng chói lọi ấm áp hoặc thần thái rạng ngời toát ra từ một thực thể.", "quote_en": "The radiance of the dawn pierced straight through the cursed fog.", "quote_vi": "Hào quang của bình minh xuyên thẳng qua lớp sương mù bị nguyền rủa.", "note": ""}, {"row": 67, "branch": "Essence", "cipher": "Luminous", "origin": "Lung linh / Phát sáng", "nuance": "Tỏa sáng dịu nhẹ trong bóng tối (như đom đóm, trăng rằm, tinh thể ma thuật).", "quote_en": "Beneath the cavern roof hung luminous crystals that needed no sun.", "quote_vi": "Dưới vòm hang treo những tinh thể lung linh phát sáng chẳng cần ánh mặt trời.", "note": ""}, {"row": 68, "branch": "Essence", "cipher": "Distort", "origin": "Bóp méo", "nuance": "Làm biến dạng hình ảnh, âm thanh hoặc xuyên tạc sự thật.", "quote_en": "Greed will distort even the purest memory into a weapon.", "quote_vi": "Lòng tham sẽ bóp méo ngay cả ký ức thuần khiết nhất thành vũ khí.", "note": ""}, {"row": 69, "branch": "Essence", "cipher": "Unyielding", "origin": "Không nhượng bộ / Kiên cường", "nuance": "Tính từ chuẩn trong tiếng Anh là unyielding (động từ gốc là yield), chỉ ý chí sắt đá không lùi bước.", "quote_en": "Stand unyielding against the storm, and the wind will eventually break around you.", "quote_vi": "Hãy đứng vững không nhượng bộ trước cơn bão, rồi gió sẽ tự phải rẽ lối quanh đệ.", "note": "Bảng gốc: Unyield"}, {"row": 70, "branch": "Essence", "cipher": "Yield", "origin": "Nhượng bộ / Khuất phục", "nuance": "Đầu hàng trước áp lực, nhường đường, hoặc mang lại kết quả/thu hoạch.", "quote_en": "A true guardian may fall in battle, but they never yield.", "quote_vi": "Một vệ binh thực thụ có thể ngã xuống trên chiến trường, nhưng họ không bao giờ khuất phục.", "note": ""}, {"row": 71, "branch": "Essence", "cipher": "Unveil", "origin": "Vén màng / Tiết lộ", "nuance": "Kéo tấm màn xuống để công bố một bí mật, kế hoạch hoặc kiệt tác.", "quote_en": "Tonight, the Gatekeeper shall unveil the true purpose of the cipher.", "quote_vi": "Đêm nay, Người Gác Cổng sẽ vén màng mục đích thực sự của mật mã.", "note": ""}, {"row": 72, "branch": "Essence", "cipher": "Faith", "origin": "Niềm tin / Đức tin", "nuance": "Sự tin tưởng tuyệt đối không cần bằng chứng hữu hình (vào thần linh, đồng đội hoặc lý tưởng).", "quote_en": "When logic fails in the dark, faith is the only torch left.", "quote_vi": "Khi lý trí bất lực trong bóng tối, niềm tin là ngọn đuốc duy nhất còn sót lại.", "note": ""}, {"row": 73, "branch": "Essence", "cipher": "Faint", "origin": "Mờ nhạt / Yếu ớt", "nuance": "Ánh sáng, âm thanh hoặc ký ức sắp tắt; cũng có nghĩa là ngất xỉu.", "quote_en": "Only a faint echo of the ancient melody lingers in these ruins.", "quote_vi": "Chỉ còn một tiếng vọng mờ nhạt của giai điệu cổ xưa vương vấn nơi phế tích này.", "note": ""}, {"row": 74, "branch": "Essence", "cipher": "Forced", "origin": "Bị ép buộc / Cưỡng ép / Gượng gạo", "nuance": "Tính từ hoặc phân từ II của force. Nghĩa 1: Bị hoàn cảnh hay thế lực khác dồn vào thế phải làm điều trái ý (forced to yield). Nghĩa 2: Thiếu tự nhiên, gượng gạo (a forced smile = nụ cười gượng).", "quote_en": "Drop that forced smile and speak your mind. True resolve is chosen freely—it can never be forced upon a reluctant heart.", "quote_vi": "Bỏ nụ cười gượng gạo đó đi và nói thật lòng mình xem nào. Quyết tâm thực sự được tự nguyện lựa chọn—chứ không thể bị cưỡng ép lên một trái tim miễn cưỡng.", "note": ""}, {"row": 75, "branch": "Essence", "cipher": "Verdant", "origin": "Xanh tươi / Ngây thơ (non nớt)", "nuance": "Nghĩa đen: xanh mướt cỏ cây; nghĩa bóng văn chương: thiếu kinh nghiệm, ngây thơ (giống green).", "quote_en": "You are still verdant, little apprentice—the world is far crueler than your books.", "quote_vi": "Đệ vẫn còn non nớt lắm, tiểu đồ đệ ạ—thế giới này tàn nhẫn hơn sách vở của đệ nhiều.", "note": ""}, {"row": 76, "branch": "Essence", "cipher": "Innocent", "origin": "Ngây thơ / Vô tội", "nuance": "Chỉ tâm hồn trong sáng của con người hoặc sự vô tội trước một cáo buộc.", "quote_en": "No one walks out of the labyrinth as innocent as when they entered.", "quote_vi": "Không ai bước ra khỏi mê cung mà vẫn giữ được sự ngây thơ như lúc mới bước vào.", "note": ""}, {"row": 77, "branch": "Essence", "cipher": "Reverie", "origin": "Sự mơ mộng / Cõi mộng", "nuance": "Trạng thái thả hồn suy tư mơ màng, tách rời khỏi thực tại ồn ào.", "quote_en": "The chime of the distant bell snapped him out of his reverie.", "quote_vi": "Tiếng chuông ngân từ xa kéo hắn bừng tỉnh khỏi cơn mơ mộng.", "note": ""}, {"row": 78, "branch": "Essence", "cipher": "Immerse", "origin": "Đắm chìm", "nuance": "Nhúng chìm vào chất lỏng, hoặc tập trung toàn bộ tâm trí vào việc học/thế giới ảo.", "quote_en": "To master a tongue, you must immerse yourself in its stories daily.", "quote_vi": "Để làm chủ một ngôn ngữ, đệ phải đắm chìm mình vào những câu chuyện của nó mỗi ngày.", "note": ""}, {"row": 79, "branch": "Essence", "cipher": "Imitate", "origin": "Mô phỏng / Bắt chước", "nuance": "Làm theo hình mẫu có sẵn; có thể mang nghĩa học hỏi hoặc sao chép thiếu sáng tạo.", "quote_en": "A clever mimic can imitate a king's voice, but never his authority.", "quote_vi": "Một kẻ giả giọng khéo léo có thể bắt chước giọng nhà vua, nhưng không bao giờ có được uy quyền của ngài.", "note": ""}, {"row": 80, "branch": "Essence", "cipher": "Interlude", "origin": "Khoảng nghỉ / Ngoại truyện", "nuance": "Khoảng lặng giữa hai hồi kịch, hoặc chương truyện phụ xen giữa mạch chính.", "quote_en": "Enjoy this peaceful interlude, for the final act begins at midnight.", "quote_vi": "Hãy tận hưởng khoảng nghỉ yên bình này đi, vì hồi kết sẽ bắt đầu vào nửa đêm.", "note": ""}, {"row": 81, "branch": "Essence", "cipher": "Entirely", "origin": "Toàn bộ / Hoàn toàn", "nuance": "Trạng từ nhấn mạnh mức độ 100%, không chừa lại ngoại lệ nào.", "quote_en": "The success of this protocol rests entirely on your shoulders.", "quote_vi": "Sự thành công của giao thức này đặt hoàn toàn lên đôi vai của đệ.", "note": ""}, {"row": 82, "branch": "Essence", "cipher": "Enthusiastic", "origin": "Nhiệt tình / Hăng hái", "nuance": "Thể hiện sự hào hứng, tràn đầy năng lượng với một dự án hay ý tưởng.", "quote_en": "She was fiercely enthusiastic about decoding every line of the stele.", "quote_vi": "Nàng cực kỳ nhiệt tình trong việc giải mã từng dòng chữ trên tấm bia.", "note": ""}, {"row": 83, "branch": "Essence", "cipher": "Encourage", "origin": "Khuyến khích / Cổ vũ", "nuance": "Tiếp thêm dũng khí và động lực để người khác dám hành động.", "quote_en": "A good mentor does not carry you; they encourage you to climb.", "quote_vi": "Một người thầy giỏi không cõng đệ đi; họ khuyến khích đệ tự leo lên.", "note": ""}, {"row": 84, "branch": "Essence", "cipher": "Exhibition", "origin": "Cuộc triển lãm / Buổi trưng bày / Sự phô diễn", "nuance": "Danh từ chỉ sự kiện trưng bày quy mô và trang trọng các tác phẩm, cổ vật hoặc thành tựu trước công chúng (an exhibition of ancient relics), nghe có tầm vóc và chính quy hơn display thông thường. Nghĩa bóng dùng cho màn trình diễn kỹ năng hoặc cảm xúc lộ rõ trước mắt người khác (an exhibition of discipline). Ngoài ra còn có thành ngữ make an exhibition of oneself (tự làm trò cười / tự bêu xấu bản thân nơi đông người). Cùng họ từ có exhibit (v: trưng bày, biểu lộ / n: hiện vật) và exhibitor (n: người trưng bày).", "quote_en": "This vault is no exhibition for idle eyes to admire, little brother—save your strength until the trial, where every strike becomes an exhibition of pure discipline.", "quote_vi": "Căn hầm này không phải buổi triển lãm cho những ánh nhìn nhàn rỗi chiêm ngưỡng đâu, tiểu đệ ạ—hãy giữ sức cho tới lúc thử thách, nơi mỗi nhát chém đều trở thành một màn phô diễn của kỷ luật thuần khiết.", "note": "Họ từ: exhibit (v/n), exhibitor (n)"}, {"row": 85, "branch": "Essence", "cipher": "Worthy", "origin": "Xứng đáng", "nuance": "Trang trọng, cổ điển; nhấn mạnh phẩm chất bên trong đủ tầm vóc để nhận trọng trách.", "quote_en": "Lift the hammer only if your heart proves worthy of its weight.", "quote_vi": "Chỉ nhấc chiếc búa lên nếu trái tim ngươi chứng tỏ xứng đáng với sức nặng của nó.", "note": ""}, {"row": 86, "branch": "Essence", "cipher": "Deserve", "origin": "Xứng đáng", "nuance": "Phổ biến trong đời sống; nhấn mạnh kết quả nhận được tương xứng với công sức hoặc tội lỗi.", "quote_en": "After surviving that trial, you deserve a proper feast.", "quote_vi": "Sau khi sống sót qua thử thách đó, đệ xứng đáng có một bữa tiệc thịnh soạn.", "note": ""}, {"row": 87, "branch": "Essence", "cipher": "Preserve", "origin": "Bảo tồn / Gìn giữ", "nuance": "Giữ nguyên vẹn giá trị, di sản hoặc ký ức khỏi sự hủy hoại của thời gian.", "quote_en": "We guard this library to preserve the wisdom of a vanished world.", "quote_vi": "Chúng ta canh giữ thư viện này để bảo tồn trí tuệ của một thế giới đã biến mất.", "note": ""}, {"row": 88, "branch": "Essence", "cipher": "Pretend", "origin": "Giả vờ", "nuance": "Đóng kịch, tạo vỏ bọc để che giấu cảm xúc hoặc ý đồ thật.", "quote_en": "Do not pretend to be fearless; courage is acting despite the fear.", "quote_vi": "Đừng giả vờ là mình không sợ hãi; dũng cảm là hành động bất chấp nỗi sợ.", "note": ""}, {"row": 89, "branch": "Essence", "cipher": "Precise", "origin": "Tỉ mỉ / Chuẩn xác", "nuance": "Chính xác đến từng milimet hoặc từng từ ngữ, không sai lệch.", "quote_en": "One precise strike is worth a hundred wild swings.", "quote_vi": "Một đòn đánh chuẩn xác đáng giá bằng cả trăm nhát chém bừa.", "note": ""}, {"row": 90, "branch": "Essence", "cipher": "Predict", "origin": "Dự đoán / Tiên đoán / Dự báo", "nuance": "Động từ chỉ việc suy luận trước điều sắp xảy ra dựa trên dấu hiệu, quy luật (pattern) hoặc kinh nghiệm. Khác với guess (đoán mò thiếu căn cứ) và mang sắc thái phân tích sắc bén hơn prophesy (tiên tri thuần huyền bí).", "quote_en": "A fool gambles on blind luck, little brother, but a Gatekeeper reads the ancient patterns to predict the storm before the first cloud gathers.", "quote_vi": "Kẻ ngốc đánh cược vào vận may mù quáng, tiểu đệ ạ, nhưng một Người Gác Cổng đọc vị những quy luật cổ xưa để dự đoán cơn bão trước cả khi đám mây đầu tiên tụ lại.", "note": ""}, {"row": 91, "branch": "Essence", "cipher": "Prophesy", "origin": "Tiên tri / Dự ngôn (động từ)", "nuance": "Chỉ việc báo trước tương lai nhờ thần khải hoặc năng lực huyền bí (khác với predict là dự đoán dựa trên quy luật, dữ liệu). Lưu ý chính tả: động từ viết đuôi -sy (prophesy), còn danh từ \"lời tiên tri\" viết đuôi -cy (prophecy).", "quote_en": "The ancient oracles did not merely guess our fate, little brother—they prophesied that a lone Gatekeeper would rise when the Void awakens.", "quote_vi": "Các nhà tiên tri cổ đại không chỉ đoán mò số phận chúng ta, tiểu đệ ạ—họ đã dự ngôn rằng một Người Gác Cổng đơn độc sẽ trỗi dậy khi Hư Không thức giấc.", "note": "Danh từ: prophecy (-cy)"}, {"row": 92, "branch": "Essence", "cipher": "Hesitation", "origin": "Sự ngập ngừng / Do dự", "nuance": "Khoảnh khắc chần chừ trước khi ra quyết định; trong chiến đấu thường dẫn đến thất bại.", "quote_en": "Strike without hesitation, or the opportunity will vanish forever.", "quote_vi": "Ra đòn không chút ngập ngừng, nếu không cơ hội sẽ tan biến mãi mãi.", "note": ""}, {"row": 93, "branch": "Essence", "cipher": "Strategy", "origin": "Chiến lược", "nuance": "Kế hoạch tổng thể dài hạn để giành chiến thắng (khác với tactics là chiến thuật ngắn hạn).", "quote_en": "Brute force wins skirmishes, but strategy wins wars.", "quote_vi": "Sức mạnh cơ bắp thắng các trận đụng độ nhỏ, nhưng chiến lược mới thắng cả cuộc chiến.", "note": ""}, {"row": 94, "branch": "Essence", "cipher": "Propose", "origin": "Đề xuất / Ngỏ lời", "nuance": "Đưa ra một kế hoạch/ý tưởng để thảo luận, hoặc ngỏ lời cầu hôn.", "quote_en": "I propose an alliance between our houses until the threat is vanquished.", "quote_vi": "Ta đề xuất một liên minh giữa hai gia tộc cho đến khi mối đe dọa bị tiêu diệt.", "note": ""}, {"row": 95, "branch": "Essence", "cipher": "Charming", "origin": "Duyên dáng / Quyến rũ", "nuance": "Thu hút người khác nhờ sự lém lỉnh, lịch thiệp và dễ mến.", "quote_en": "Beware of charming strangers offering easy shortcuts.", "quote_vi": "Hãy coi chừng những kẻ lạ mặt duyên dáng đưa ra những lối tắt dễ dàng.", "note": ""}, {"row": 96, "branch": "Essence", "cipher": "Grand", "origin": "Tráng lệ / Vĩ đại", "nuance": "Quy mô lớn lao, đầy tham vọng hoặc kiến trúc uy nghi (grand design).", "quote_en": "Every small rule in this table serves a grand design.", "quote_vi": "Mỗi quy tắc nhỏ trong bảng này đều phục vụ cho một mưu đồ vĩ đại.", "note": ""}, {"row": 97, "branch": "Essence", "cipher": "Grant", "origin": "Ban tặng / Chấp thuận", "nuance": "Cấp quyền, ban điều ước hoặc chấp thuận yêu cầu từ cấp trên xuống cấp dưới.", "quote_en": "The Gatekeeper agreed to grant us safe passage across the border.", "quote_vi": "Người Gác Cổng đồng ý ban cho chúng ta quyền đi qua biên giới an toàn.", "note": ""}, {"row": 98, "branch": "Essence", "cipher": "Bestow", "origin": "Ban tặng (cổ điển)", "nuance": "Trang trọng hơn grant nhiều; thường dùng khi thần linh hoặc đức vua trao danh hiệu, báu vật (bestow upon).", "quote_en": "May the heavens bestow clarity upon your mind during the exam.", "quote_vi": "Cầu cho thiên giới ban tặng sự sáng suốt cho tâm trí đệ trong kỳ thi.", "note": ""}, {"row": 99, "branch": "Essence", "cipher": "Splendor", "origin": "Sự tráng lệ / Huy hoàng", "nuance": "Vẻ đẹp lộng lẫy, rực rỡ gây choáng ngợp của cung điện hoặc thiên nhiên.", "quote_en": "The palace stood in golden splendor, untouched by the centuries.", "quote_vi": "Cung điện sừng sững trong vẻ tráng lệ hoàng kim, không hề suy suyển qua nhiều thế kỷ.", "note": ""}, {"row": 100, "branch": "Essence", "cipher": "Soar", "origin": "Bay vút", "nuance": "Bay lên cao vút trên bầu trời hoặc chỉ số/tinh thần tăng vọt mạnh mẽ.", "quote_en": "Spread your wings and soar above the clouds of doubt.", "quote_vi": "Hãy giang rộng đôi cánh và bay vút lên trên những đám mây nghi ngờ.", "note": ""}, {"row": 101, "branch": "Essence", "cipher": "Pattern", "origin": "Họa tiết / Quy luật", "nuance": "Hoa văn lặp lại trên bề mặt, hoặc quy luật vận hành ẩn sau các sự kiện.", "quote_en": "Once you see the pattern in the cipher, every word unlocks itself.", "quote_vi": "Một khi đệ nhìn ra quy luật trong mật mã, mọi từ ngữ sẽ tự khắc được giải khóa.", "note": ""}, {"row": 102, "branch": "Essence", "cipher": "Preliminaries", "origin": "Bước chuẩn bị / Thủ tục mở đầu", "nuance": "Những việc cần làm trước khi bước vào sự kiện chính (vòng loại, nghi thức khởi đầu).", "quote_en": "Enough with the preliminaries—let the true trial begin!", "quote_vi": "Đủ thủ tục mở đầu rồi—hãy để thử thách thực sự bắt đầu!", "note": ""}, {"row": 103, "branch": "Essence", "cipher": "Shifty", "origin": "Gian xảo / Lấm lét", "nuance": "Ánh mắt hoặc hành vi không đáng tin cậy, như đang giấu giếm mưu đồ xấu.", "quote_en": "Keep an eye on that shifty merchant; his smile hides a dagger.", "quote_vi": "Để mắt tới gã thương nhân gian xảo kia đi; nụ cười của hắn giấu một con dao găm đấy.", "note": ""}, {"row": 104, "branch": "Catalysis", "cipher": "Enroll", "origin": "Ghi danh / Nhập học", "nuance": "Đăng ký chính thức vào một khóa học, học viện hoặc tổ chức.", "quote_en": "Hundreds seek to enroll in the Academy, yet fewer than ten graduate.", "quote_vi": "Hàng trăm kẻ muốn ghi danh vào Học viện, nhưng chưa tới mười người tốt nghiệp.", "note": ""}, {"row": 105, "branch": "Catalysis", "cipher": "Eerie", "origin": "Kỳ quái / Rờn rợn / Ma mị", "nuance": "Tính từ mô tả bầu không khí, âm thanh hoặc sự tĩnh lặng kỳ lạ đến mức gây bất an, lạnh sống lưng như có thế lực siêu nhiên rình rập. Khác với scary (đáng sợ trực diện), eerie thiên về sự tĩnh mịch ám ảnh (an eerie silence / glow).", "quote_en": "When the howling gale suddenly died down, an eerie silence fell over the Stele—as if the Void itself were holding its breath.", "quote_vi": "Khi trận cuồng phong đột ngột lặng xuống, một sự tĩnh mịch rờn rợn bao trùm lấy Tấm Bia—như thể chính Hư Không đang nín thở vậy.", "note": ""}, {"row": 106, "branch": "Catalysis", "cipher": "Celestial", "origin": "Thuộc về bầu trời / Thiên giới", "nuance": "Tính từ chuẩn là celestial (ví dụ celestial body = thiên thể); Celestia thường dùng làm tên riêng vùng đất thần thánh.", "quote_en": "The celestial chart predicts an alignment that happens once every era.", "quote_vi": "Bản đồ thiên giới dự báo một sự thẳng hàng chỉ xảy ra một lần mỗi kỷ nguyên.", "note": "Bảng gốc: Celestia"}, {"row": 107, "branch": "Catalysis", "cipher": "Whisper", "origin": "Thì thầm", "nuance": "Nói cực nhỏ bằng hơi, hoặc tiếng xào xạc nhẹ của gió, lá cây, bí mật.", "quote_en": "Secrets spoken in a whisper travel faster than shouts.", "quote_vi": "Những bí mật được nói bằng lời thì thầm lan đi nhanh hơn cả tiếng hét.", "note": ""}, {"row": 108, "branch": "Catalysis", "cipher": "Prestige", "origin": "Danh tiếng / Uy tín", "nuance": "Sự ngưỡng mộ và vị thế cao có được nhờ thành tựu lẫy lừng hoặc truyền thống lâu đời.", "quote_en": "Wealth can be bought, but true prestige must be earned over generations.", "quote_vi": "Tiền bạc có thể mua được, nhưng danh tiếng thực sự phải tích lũy qua nhiều thế hệ.", "note": ""}, {"row": 109, "branch": "Protocol", "cipher": "Contract", "origin": "Khế ước / Hợp đồng (danh từ); Co lại / Ký kết / Nhiễm phải (động từ)", "nuance": "Danh từ (nhấn âm 1: /ˈkɒn.trækt/): Cam kết ràng buộc tuyệt đối giữa các bên—trong đời thường là hợp đồng pháp lý, còn trong sử thi là khế ước linh hồn hoặc lời thề máu (blood contract).\nĐộng từ (nhấn âm 2: /kənˈtrækt/): Thu nhỏ, co rút lại (cơ bắp, kim loại gặp lạnh, không gian), ký kết thỏa thuận, hoặc mắc phải một lời nguyền/bệnh tật.", "quote_en": "Never sign a contract with the shadows in desperation, little brother—for once the ink dries, your very soul will contract within their grasp.", "quote_vi": "Đừng bao giờ ký một bản khế ước với bóng tối trong cơn tuyệt vọng, tiểu đệ ạ—bởi một khi nét mực khô đi, chính linh hồn đệ sẽ co rút lại trong lòng bàn tay của chúng.", "note": "Danh từ nhấn âm 1; Động từ nhấn âm 2"}, {"row": 110, "branch": "Protocol", "cipher": "Depart", "origin": "Khởi hành / Ra đi", "nuance": "Trang trọng hơn leave; dùng cho chuyến đi xa, tàu xe xuất phát hoặc người qua đời (the departed).", "quote_en": "We depart at first light—leave behind whatever you cannot carry.", "quote_vi": "Chúng ta sẽ khởi hành lúc hừng đông—hãy bỏ lại bất cứ thứ gì đệ không thể mang theo.", "note": ""}, {"row": 111, "branch": "Protocol", "cipher": "But", "origin": "Nhưng / Mà / Ngoại trừ", "nuance": "Liên từ nối hai ý tương phản trực diện, đời thường; dùng để đính chính (not A, but B) hoặc làm giới từ mang nghĩa \"ngoại trừ\".", "quote_en": "The Gatekeeper speaks few words, but every syllable carries the weight of a vow. None may pass this threshold but the worthy.", "quote_vi": "Người Gác Cổng nói rất ít lời, nhưng mỗi âm tiết đều mang sức nặng của một lời thề. Không ai được bước qua ngưỡng cửa này ngoại trừ kẻ xứng đáng.", "note": ""}, {"row": 112, "branch": "Protocol", "cipher": "Yet", "origin": "Thế mà / Tuy nhiên / Vẫn chưa", "nuance": "1) Liên từ trang trọng, kịch tính chỉ sự đối lập gây bất ngờ (\"vậy mà\");\n2) Trạng từ cuối câu phủ định/nghi vấn nghĩa là \"vẫn chưa\";\n3) Nhấn mạnh sự tăng tiến (yet another).", "quote_en": "A thousand winters have battered the monolith, yet its runes still burn bright. Do not celebrate yet, little brother—our true trial has only begun.", "quote_vi": "Một ngàn mùa đông đã vùi dập khối đá nguyên khối, thế mà cổ tự của nó vẫn rực sáng. Đừng ăn mừng vội, tiểu đệ—thử thách thực sự của chúng ta mới chỉ bắt đầu thôi.", "note": ""}, {"row": 113, "branch": "Protocol", "cipher": "Only", "origin": "Chỉ / Duy nhất / Mỗi tội", "nuance": "Trung tính, cực kỳ đa năng (dùng được cả làm trạng từ, tính từ lẫn liên từ). Nhấn mạnh giới hạn số lượng, tính độc nhất hoặc điều kiện tiên quyết (the only path, only if).", "quote_en": "There is only one key to the Abyssal Gate, little brother—and only those who conquer their own shadow may turn it.", "quote_vi": "Chỉ có duy nhất một chiếc chìa khóa mở Cổng Vực Thẳm thôi, tiểu đệ ạ—và chỉ những kẻ chế ngự được bóng tối của chính mình mới được phép xoay nó.", "note": ""}, {"row": 114, "branch": "Protocol", "cipher": "Merely", "origin": "Chỉ là / Đơn thuần / Chẳng qua chỉ", "nuance": "Trang trọng, giàu chất văn chương hơn only (chỉ là trạng từ). Dùng để hạ thấp tầm quan trọng, nhấn mạnh sự nhỏ bé, tầm thường của một sự vật/hiện tượng (merely a scratch, merely mortal).", "quote_en": "Do not tremble before that phantom; it is merely an echo of forgotten fear, powerless against a steeled heart.", "quote_vi": "Đừng run sợ trước bóng ma đó; nó chẳng qua chỉ là tiếng vọng của nỗi sợ bị lãng quên, hoàn toàn vô hại trước một trái tim tôi thép.", "note": "Chỉ là trạng từ (adv)"}, {"row": 115, "branch": "Protocol", "cipher": "Whether", "origin": "Liệu (có... hay không) / Dù (A hay B)", "nuance": "Liên từ mở ra sự lựa chọn hoặc nghi vấn giữa hai khả năng (trang trọng và chặt chẽ hơn if). Dùng khi nêu điều chưa chắc chắn (ask whether...) hoặc khẳng định bất biến bất chấp kết quả (whether A or B).", "quote_en": "Whether we triumph or perish beyond that gate, little brother, our oath remains unbroken. The Stele does not ask whether you are ready—it demands that you stand.", "quote_vi": "Dù chúng ta chiến thắng hay diệt vong phía bên kia cánh cổng đó, tiểu đệ ạ, lời thề của chúng ta vẫn không hề tan vỡ. Tấm Bia chẳng hỏi liệu đệ đã sẵn sàng hay chưa—nó đòi hỏi đệ phải đứng vững.", "note": "Lưu ý dễ nhầm với weather (thời tiết)"}, {"row": 116, "branch": "Protocol", "cipher": "Arrangement", "origin": "Sự bố trí / Sắp đặt", "nuance": "Cách sắp xếp đồ vật, kế hoạch chuẩn bị trước, hoặc bản phối khí cho một ca khúc.", "quote_en": "By the Gatekeeper's arrangement, every key has already found its lock.", "quote_vi": "Theo sự sắp đặt của Người Gác Cổng, mọi chiếc chìa khóa đều đã tìm thấy ổ khóa của nó.", "note": ""}], "topology": [{"row": 2, "section": "I. THE BOUNDARIES (RANH GIỚI)", "designation": "[Boundary 00/Chân trời] Genesis", "origin": "Khởi Nguyên", "cipher": "Genesis_The Creation of Shadow", "note": ""}, {"row": 3, "section": "I. THE BOUNDARIES (RANH GIỚI)", "designation": "[Boundary 99/Chân trời] Nadir", "origin": "Tro tàn_Khoảng không", "cipher": "The Void of Ashes", "note": ""}, {"row": 4, "section": "II. THE ARCHITECTURE (KIẾN TRÚC PHÂN TẦNG)", "designation": "[Ephemera/Di sản] YoMusic", "origin": "Lưu Âm Huyết Mạch", "cipher": "The Bloodline of Resonating Echoes", "note": ""}, {"row": 5, "section": "II. THE ARCHITECTURE (KIẾN TRÚC PHÂN TẦNG)", "designation": "[Artifact/Tạo tác] YoAI", "origin": "Giao Hưởng Nhận Thức", "cipher": "The Symphony of Cognition", "note": ""}, {"row": 6, "section": "II. THE ARCHITECTURE (KIẾN TRÚC PHÂN TẦNG)", "designation": "[Ephemera/Di sản] YoAnime", "origin": "Cô Đọng", "cipher": "The Crystallization of Eras", "note": ""}, {"row": 7, "section": "II. THE ARCHITECTURE (KIẾN TRÚC PHÂN TẦNG)", "designation": "[Ephemera/Di sản] YoManga", "origin": "Tầm Soát Kịch Bản", "cipher": "Scrying of Scenarios", "note": ""}, {"row": 9, "section": "II. THE ARCHITECTURE (KIẾN TRÚC PHÂN TẦNG)", "designation": "[Ephemera/Di sản] YoPixiv", "origin": "Tịch Lệ Ngưng Quang", "cipher": "Amber of the Evening Tear", "note": ""}, {"row": 10, "section": "II. THE ARCHITECTURE (KIẾN TRÚC PHÂN TẦNG)", "designation": "[Ephemera/Di sản] YoShorts", "origin": "Đoản Điệp Ký", "cipher": "Codex of the Fleeting Loop", "note": ""}, {"row": 11, "section": "III. THE ANOMALY (DỊ ĐIỂM)", "designation": "[Periphery/Ngoại vực] YoInfinityNikki", "origin": "Phù Hoa Lạc Sắc", "cipher": "Mirage of Illusory Splendor", "note": ""}, {"row": 12, "section": "III. THE ANOMALY (DỊ ĐIỂM)", "designation": "[Periphery/Ngoại vực] YoRubiks", "origin": "Tư Duy Lõi", "cipher": "Higher Consciousness", "note": ""}]}</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // CẤU HÌNH CỐT LÕI (Có thể dán thẳng link /exec vào đây hoặc qua nút ⚙)
+      // ============================================================
+      const DEFAULT_API_URL = '';
+      // Khóa URL: chỉ chấp nhận đúng endpoint HTTPS Google Apps Script /exec
+      const APPS_SCRIPT_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+      function isValidApiUrl(url) {
+        return APPS_SCRIPT_URL_RE.test(String(url || '').trim());
+      }
+
+      const KEYS = {
+        API_URL: 'yocorp_cipher_api_url_v1',
+        READ_TOKEN: 'yocorp_cipher_read_token_v1',
+        WRITE_TOKEN: 'yocorp_cipher_write_token_v1',
+        CACHE: 'yocorp_cipher_cache_v1',
+        PREFS: 'yocorp_cipher_prefs_v1',
+        SPLASH_SEEN: 'yocorp_cipher_splash_seen_v1'
+      };
+
+      // Màu nhấn tinh tế cho 5 nhánh gốc + dự phòng tự động cho nhánh mới
+      const BRANCH_COLORS = {
+        ramification: '#e8c77b',
+        essence: '#d89b6a',
+        catalysis: '#8ecae6',
+        protocol: '#a7c998',
+        creation: '#c8b2f0'
+      };
+      const FALLBACK_COLORS = ['#f0c987', '#9ad1c2', '#e0a2a2', '#b9c6e8', '#d9bf82'];
+
+      const SEED = JSON.parse(document.getElementById('seed-data').textContent);
+
+      // Safe localStorage wrapper (phòng khi trình duyệt siết trên file://)
+      const store = {
+        get(k, fallback = '') {
+          try {
+            const v = localStorage.getItem(k);
+            return v === null ? fallback : v;
+          } catch (_) { return fallback; }
+        },
+        set(k, v) {
+          try { localStorage.setItem(k, v); } catch (_) {}
+        },
+        remove(k) {
+          try { localStorage.removeItem(k); } catch (_) {}
+        }
+      };
+
+      const defaultPrefs = {
+        splashEnabled: true,
+        hideViByDefault: false,
+        voiceLang: 'en-US',
+        viewMode: 'table',
+        sortMode: 'sheet',
+        quizHideOrigin: false
+      };
+
+      const initialApiUrl = store.get(KEYS.API_URL, DEFAULT_API_URL).trim();
+      if (initialApiUrl && !isValidApiUrl(initialApiUrl)) {
+        store.remove(KEYS.API_URL);
+      }
+
+      const state = {
+        apiUrl: isValidApiUrl(initialApiUrl) ? initialApiUrl : '',
+        readToken: store.get(KEYS.READ_TOKEN, '').trim(),
+        writeToken: store.get(KEYS.WRITE_TOKEN, '').trim(),
+        prefs: loadPrefs(),
+        words: [],
+        topology: [],
+        branches: [],
+        branchCounts: {},
+        updatedAt: '',
+        sourceMode: 'seed', // 'seed' | 'live' | 'cache' | 'error'
+        activeTab: 'words',
+        activeBranch: 'ALL',
+        searchQuery: '',
+        filteredWords: [],
+        detailIndex: -1,
+        viRevealed: true,
+        highlightCipherKey: '',
+        pendingDuplicate: false,
+        syncing: false,
+        splashTimer: null
+      };
+
+      function loadPrefs() {
+        try {
+          const raw = store.get(KEYS.PREFS, '');
+          return raw ? Object.assign({}, defaultPrefs, JSON.parse(raw)) : Object.assign({}, defaultPrefs);
+        } catch (_) {
+          return Object.assign({}, defaultPrefs);
+        }
+      }
+
+      function savePrefs() {
+        store.set(KEYS.PREFS, JSON.stringify(state.prefs));
+      }
+
+      // ============================================================
+      // HELPER FUNCTIONS
+      // ============================================================
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function getBranchColor(branchName) {
+        const key = String(branchName || '').trim().toLowerCase();
+        if (BRANCH_COLORS[key]) return BRANCH_COLORS[key];
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) | 0;
+        return FALLBACK_COLORS[Math.abs(hash) % FALLBACK_COLORS.length];
+      }
+
+      function recomputeBranches() {
+        const order = [];
+        const counts = {};
+        state.words.forEach(w => {
+          const b = String(w.branch || 'Khác').trim() || 'Khác';
+          w.branch = b;
+          if (!counts[b]) {
+            counts[b] = 0;
+            order.push(b);
+          }
+          counts[b]++;
+        });
+        state.branches = order;
+        state.branchCounts = counts;
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd');
+      }
+
+      function formatTime(iso) {
+        if (!iso) return '';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+        } catch (_) { return ''; }
+      }
+
+      function buildHighlightRegex(cipher) {
+        const parts = String(cipher || '')
+          .split(/[\/,]/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .sort((a, b) => b.length - a.length);
+        if (!parts.length) return null;
+
+        const patterns = parts.map(p => {
+          const esc = escapeRegExp(p);
+          if (p.length >= 4 && /y$/i.test(p)) {
+            const stem = escapeRegExp(p.slice(0, -1));
+            return `${stem}(?:y|ies|ied|ying)`;
+          }
+          if (p.length >= 4 && /e$/i.test(p)) {
+            const stem = escapeRegExp(p.slice(0, -1));
+            return `${stem}(?:e|es|ed|ing)`;
+          }
+          if (p.length >= 3 && /^[a-z]+$/i.test(p)) {
+            return `${esc}(?:s|es|ed|ing|er|ers|ly)?`;
+          }
+          return esc;
+        });
+
+        try {
+          return new RegExp(`\\b(${patterns.join('|')})\\b`, 'gi');
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function highlightCipherInQuote(quote, cipher) {
+        const raw = String(quote || '').trim();
+        if (!raw) return '—';
+        const rx = buildHighlightRegex(cipher);
+        if (!rx) return escapeHtml(raw);
+
+        let result = '';
+        let lastIndex = 0;
+        let match;
+        while ((match = rx.exec(raw)) !== null) {
+          result += escapeHtml(raw.slice(lastIndex, match.index));
+          result += `<span class="cipher-hl">${escapeHtml(match[0])}</span>`;
+          lastIndex = rx.lastIndex;
+          if (match.index === rx.lastIndex) rx.lastIndex++;
+        }
+        result += escapeHtml(raw.slice(lastIndex));
+        return result;
+      }
+
+      function showToast(message, type = 'gold', duration = 3400) {
+        const box = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, duration);
+      }
+
+      // ============================================================
+      // WEB SPEECH API (PHÁT ÂM)
+      // ============================================================
+      let activeSpeakBtn = null;
+
+      function stopSpeech() {
+        try {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        } catch (_) {}
+        if (activeSpeakBtn) {
+          if (activeSpeakBtn.dataset.origText) activeSpeakBtn.textContent = activeSpeakBtn.dataset.origText;
+          activeSpeakBtn = null;
+        }
+      }
+
+      function speakText(text, btnEl, labelStop = '⏹ Dừng đọc') {
+        if (!('speechSynthesis' in window)) {
+          showToast('Trình duyệt hiện tại không hỗ trợ đọc giọng nói.', 'err');
+          return;
+        }
+        const cleaned = String(text || '').trim();
+        if (!cleaned) return;
+
+        // Nếu đang đọc cùng nút thì dừng
+        if (activeSpeakBtn === btnEl && window.speechSynthesis.speaking) {
+          stopSpeech();
+          return;
+        }
+        stopSpeech();
+
+        const utter = new SpeechSynthesisUtterance(cleaned);
+        utter.lang = state.prefs.voiceLang || 'en-US';
+        utter.rate = cleaned.length > 35 ? 0.94 : 0.92;
+
+        const voices = window.speechSynthesis.getVoices() || [];
+        const matchVoice = voices.find(v => v.lang.toLowerCase() === utter.lang.toLowerCase())
+          || voices.find(v => v.lang.toLowerCase().startsWith('en'));
+        if (matchVoice) utter.voice = matchVoice;
+
+        if (btnEl && labelStop) {
+          activeSpeakBtn = btnEl;
+          if (!btnEl.dataset.origText) btnEl.dataset.origText = btnEl.textContent;
+          btnEl.textContent = labelStop;
+        }
+        utter.onend = () => {
+          if (activeSpeakBtn === btnEl) stopSpeech();
+        };
+        utter.onerror = () => {
+          if (activeSpeakBtn === btnEl) stopSpeech();
+        };
+        window.speechSynthesis.speak(utter);
+      }
+
+      // ============================================================
+      // DATA LOADING & SYNC
+      // ============================================================
+      function loadInitialData() {
+        const cachedRaw = store.get(KEYS.CACHE, '');
+        if (cachedRaw) {
+          try {
+            const cached = JSON.parse(cachedRaw);
+            if (Array.isArray(cached.words) && cached.words.length > 0) {
+              state.words = cached.words;
+              state.topology = Array.isArray(cached.topology) ? cached.topology : SEED.topology;
+              state.updatedAt = cached.updatedAt || '';
+              state.sourceMode = state.apiUrl ? 'cache' : 'seed';
+              recomputeBranches();
+              return;
+            }
+          } catch (_) {}
+        }
+        state.words = JSON.parse(JSON.stringify(SEED.words));
+        state.topology = JSON.parse(JSON.stringify(SEED.topology));
+        state.updatedAt = '';
+        state.sourceMode = 'seed';
+        recomputeBranches();
+      }
+
+      function saveCache() {
+        store.set(KEYS.CACHE, JSON.stringify({
+          updatedAt: state.updatedAt,
+          words: state.words,
+          topology: state.topology
+        }));
+      }
+
+      async function syncFromSheet({ silent = false } = {}) {
+        if (!isValidApiUrl(state.apiUrl)) {
+          if (!silent) {
+            showToast('Chưa cấu hình link /exec hợp lệ — chỉ chấp nhận https://script.google.com/macros/s/.../exec.', 'err');
+            openSettingsModal();
+          }
+          return false;
+        }
+        if (state.syncing) return false;
+        state.syncing = true;
+        const syncBtn = document.getElementById('sync-btn');
+        syncBtn.classList.add('loading');
+        syncBtn.disabled = true;
+        updateStatusUI('syncing', 'Đang đồng bộ...');
+
+        try {
+          const sep = state.apiUrl.includes('?') ? '&' : '?';
+          let url = `${state.apiUrl}${sep}mode=all&t=${Date.now()}`;
+          if (state.readToken) {
+            url += `&token=${encodeURIComponent(state.readToken)}`;
+          }
+
+          const res = await fetch(url, { method: 'GET', redirect: 'follow', referrerPolicy: 'no-referrer' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || 'Phản hồi lỗi từ Apps Script.');
+
+          if (Array.isArray(data.words)) state.words = data.words;
+          if (Array.isArray(data.topology)) state.topology = data.topology;
+          state.updatedAt = data.updatedAt || new Date().toISOString();
+          state.sourceMode = 'live';
+          recomputeBranches();
+          saveCache();
+          renderAll();
+          if (!silent) {
+            showToast(`Đồng bộ thành công ${state.words.length} từ & ${state.topology.length} mục Topology!`, 'ok');
+          }
+          return true;
+        } catch (err) {
+          state.sourceMode = 'error';
+          updateStatusUI();
+          if (!silent) {
+            showToast(`Không đồng bộ được: ${err.message || err}. Đang giữ bản lưu tạm.`, 'err', 4800);
+          }
+          return false;
+        } finally {
+          state.syncing = false;
+          syncBtn.classList.remove('loading');
+          syncBtn.disabled = false;
+          updateStatusUI();
+        }
+      }
+
+      function updateStatusUI(forceMode, forceLabel) {
+        const dot = document.getElementById('status-dot');
+        const txt = document.getElementById('status-text');
+        const banner = document.getElementById('connect-banner');
+
+        dot.className = 'status-dot';
+        if (forceMode === 'syncing') {
+          dot.classList.add('syncing');
+          txt.textContent = forceLabel || 'Đang đồng bộ...';
+          return;
+        }
+
+        if (!state.apiUrl) {
+          txt.textContent = `Bản sẵn · ${state.words.length} từ`;
+          banner.classList.remove('hidden');
+          return;
+        }
+
+        banner.classList.add('hidden');
+        if (state.sourceMode === 'live') {
+          dot.classList.add('live');
+          const t = formatTime(state.updatedAt);
+          txt.textContent = t ? `Đã nối Sheet · ${t}` : 'Đã nối Sheet';
+        } else if (state.sourceMode === 'error') {
+          dot.classList.add('error');
+          txt.textContent = 'Lỗi sync (dùng tạm)';
+        } else {
+          const t = formatTime(state.updatedAt);
+          txt.textContent = t ? `Bản tạm · ${t}` : 'Sẵn sàng sync';
+        }
+      }
+
+      // ============================================================
+      // RENDERING
+      // ============================================================
+      function computeFilteredWords() {
+        const qNorm = normalizeText(state.searchQuery.trim());
+        let list = state.words.filter(w => {
+          if (state.activeBranch !== 'ALL' && w.branch !== state.activeBranch) return false;
+          if (!qNorm) return true;
+          const hay = normalizeText(`${w.cipher} ${w.origin} ${w.nuance} ${w.note} ${w.branch}`);
+          return hay.includes(qNorm);
+        });
+
+        const sort = state.prefs.sortMode || 'sheet';
+        if (sort === 'az') {
+          list = list.slice().sort((a, b) => a.cipher.localeCompare(b.cipher, 'en', { sensitivity: 'base' }));
+        } else if (sort === 'za') {
+          list = list.slice().sort((a, b) => b.cipher.localeCompare(a.cipher, 'en', { sensitivity: 'base' }));
+        } else if (sort === 'branch') {
+          list = list.slice().sort((a, b) => {
+            const cmp = a.branch.localeCompare(b.branch, 'vi');
+            return cmp !== 0 ? cmp : a.cipher.localeCompare(b.cipher, 'en', { sensitivity: 'base' });
+          });
+        }
+        state.filteredWords = list;
+      }
+
+      function renderBranches() {
+        const bar = document.getElementById('branch-bar');
+        // Nếu nhánh đang lọc bị xóa hết thì quay về ALL
+        if (state.activeBranch !== 'ALL' && !state.branchCounts[state.activeBranch]) {
+          state.activeBranch = 'ALL';
+        }
+
+        let html = `
+          <button type="button" class="branch-chip ${state.activeBranch === 'ALL' ? 'active' : ''}" data-branch="ALL">
+            <span>Tất cả</span>
+            <span class="chip-count">${state.words.length}</span>
+          </button>`;
+
+        state.branches.forEach(b => {
+          const color = getBranchColor(b);
+          const count = state.branchCounts[b] || 0;
+          const active = state.activeBranch === b ? 'active' : '';
+          html += `
+            <button type="button" class="branch-chip ${active}" data-branch="${escapeHtml(b)}">
+              <span class="branch-dot" style="background:${color};box-shadow:0 0 6px ${color}80;"></span>
+              <span>${escapeHtml(b)}</span>
+              <span class="chip-count">${count}</span>
+            </button>`;
+        });
+
+        bar.innerHTML = html;
+        bar.querySelectorAll('.branch-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeBranch = btn.dataset.branch;
+            renderBranches();
+            renderWords();
+          });
+        });
+      }
+
+      function renderWords() {
+        computeFilteredWords();
+        const list = state.filteredWords;
+        const tbody = document.getElementById('words-tbody');
+        const tableBox = document.getElementById('table-container');
+        const cardsBox = document.getElementById('cards-container');
+        const empty = document.getElementById('empty-state');
+
+        document.getElementById('nav-words-count').textContent = state.words.length;
+        document.getElementById('result-summary').innerHTML =
+          `Hiển thị <strong>${list.length}</strong> / ${state.words.length} mật mã` +
+          (state.activeBranch !== 'ALL' ? ` · Nhánh <strong>${escapeHtml(state.activeBranch)}</strong>` : '');
+
+        document.body.classList.toggle('quiz-hide-origin', !!state.prefs.quizHideOrigin);
+        document.getElementById('quiz-toggle-btn').classList.toggle('active', !!state.prefs.quizHideOrigin);
+        document.getElementById('view-table-btn').classList.toggle('active', state.prefs.viewMode !== 'cards');
+        document.getElementById('view-cards-btn').classList.toggle('active', state.prefs.viewMode === 'cards');
+
+        if (list.length === 0) {
+          tableBox.classList.add('hidden');
+          cardsBox.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        if (state.prefs.viewMode === 'cards') {
+          tableBox.classList.add('hidden');
+          cardsBox.classList.remove('hidden');
+          cardsBox.innerHTML = list.map((w, idx) => {
+            const color = getBranchColor(w.branch);
+            return `
+              <div class="word-card" data-idx="${idx}">
+                <div class="word-card-top">
+                  <span class="branch-badge" style="color:${color};border-color:${color}66;">
+                    <span class="branch-dot" style="background:${color};width:6px;height:6px;"></span>
+                    ${escapeHtml(w.branch)}
+                  </span>
+                  <button type="button" class="row-speak" data-speak-idx="${idx}" title="Phát âm">🔊</button>
+                </div>
+                <div class="cipher-word">${escapeHtml(w.cipher)}</div>
+                <div class="origin-text">${escapeHtml(w.origin)}</div>
+              </div>`;
+          }).join('');
+
+          cardsBox.querySelectorAll('.word-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+              if (e.target.closest('.row-speak')) return;
+              openDetail(Number(card.dataset.idx));
+            });
+          });
+          cardsBox.querySelectorAll('.row-speak').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const w = state.filteredWords[Number(btn.dataset.speakIdx)];
+              if (w) speakText(w.cipher, null, '');
+            });
+          });
+        } else {
+          cardsBox.classList.add('hidden');
+          tableBox.classList.remove('hidden');
+          tbody.innerHTML = list.map((w, idx) => {
+            const color = getBranchColor(w.branch);
+            const hlClass = state.highlightCipherKey && w.cipher.toLowerCase() === state.highlightCipherKey ? 'newly-added' : '';
+            return `
+              <tr class="${hlClass}" data-idx="${idx}">
+                <td class="col-idx">${idx + 1}</td>
+                <td class="col-cipher">
+                  <span class="cipher-word">${escapeHtml(w.cipher)}</span>
+                </td>
+                <td class="col-origin">
+                  <span class="origin-text">${escapeHtml(w.origin)}</span>
+                </td>
+                <td class="col-branch">
+                  <span class="branch-badge" style="color:${color};border-color:${color}66;">
+                    <span class="branch-dot" style="background:${color};width:6px;height:6px;"></span>
+                    ${escapeHtml(w.branch)}
+                  </span>
+                </td>
+                <td class="col-actions">
+                  <button type="button" class="row-speak" data-speak-idx="${idx}" title="Phát âm nhanh">🔊</button>
+                  <span class="row-chevron">›</span>
+                </td>
+              </tr>`;
+          }).join('');
+
+          tbody.querySelectorAll('tr').forEach(tr => {
+            tr.addEventListener('click', (e) => {
+              if (e.target.closest('.row-speak')) return;
+              openDetail(Number(tr.dataset.idx));
+            });
+          });
+          tbody.querySelectorAll('.row-speak').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const w = state.filteredWords[Number(btn.dataset.speakIdx)];
+              if (w) speakText(w.cipher, null, '');
+            });
+          });
+        }
+
+        if (state.highlightCipherKey) {
+          setTimeout(() => { state.highlightCipherKey = ''; }, 3000);
+        }
+      }
+
+      function renderTopology() {
+        const container = document.getElementById('view-topology');
+        document.getElementById('nav-topo-count').textContent = state.topology.length;
+        if (!state.topology.length) {
+          container.innerHTML = `<div class="empty-state"><h3>Chưa có dữ liệu Topology</h3><p>Hãy kiểm tra tab <strong>Topology</strong> trong Google Sheets.</p></div>`;
+          return;
+        }
+
+        const groups = [];
+        const map = {};
+        state.topology.forEach(item => {
+          const sec = item.section || 'OTHER';
+          if (!map[sec]) {
+            map[sec] = [];
+            groups.push(sec);
+          }
+          map[sec].push(item);
+        });
+
+        container.innerHTML = groups.map(sec => `
+          <div class="topo-section">
+            <div class="topo-sec-header">${escapeHtml(sec)}</div>
+            ${map[sec].map(it => `
+              <div class="topo-row">
+                <div class="topo-desig">${escapeHtml(it.designation)}</div>
+                <div class="topo-origin">${escapeHtml(it.origin)}</div>
+                <div class="topo-cipher">${escapeHtml(it.cipher)}</div>
+                <div>
+                  ${it.cipher ? `<button type="button" class="row-speak topo-speak" data-text="${escapeHtml(it.cipher)}" title="Đọc tên Cipher">🔊</button>` : ''}
+                </div>
+                ${it.note ? `<div class="topo-note">Ghi chú: ${escapeHtml(it.note)}</div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+
+        container.querySelectorAll('.topo-speak').forEach(btn => {
+          btn.addEventListener('click', () => speakText(btn.dataset.text.replace(/_/g, ' '), null, ''));
+        });
+      }
+
+      function renderAll() {
+        updateStatusUI();
+        renderBranches();
+        renderWords();
+        renderTopology();
+        populateBranchSelect();
+      }
+
+      // ============================================================
+      // DETAIL MODAL (2 CỘT)
+      // ============================================================
+      function openDetail(index) {
+        if (index < 0 || index >= state.filteredWords.length) return;
+        stopSpeech();
+        state.detailIndex = index;
+        state.viRevealed = !state.prefs.hideViByDefault;
+        renderDetailContent();
+        document.getElementById('detail-backdrop').classList.add('open');
+      }
+
+      function renderDetailContent() {
+        const w = state.filteredWords[state.detailIndex];
+        if (!w) return;
+        const color = getBranchColor(w.branch);
+        const badge = document.getElementById('detail-branch-badge');
+        badge.style.color = color;
+        badge.style.borderColor = `${color}88`;
+        badge.innerHTML = `<span class="branch-dot" style="background:${color};width:7px;height:7px;"></span>${escapeHtml(w.branch)}`;
+
+        document.getElementById('detail-word').textContent = w.cipher;
+        document.getElementById('detail-origin').textContent = w.origin || '—';
+        document.getElementById('detail-nuance').textContent = w.nuance || 'Chưa có ghi chú ngữ cảnh & sắc thái cho mật mã này.';
+
+        const noteBox = document.getElementById('detail-note-box');
+        if (w.note) {
+          noteBox.classList.remove('hidden');
+          document.getElementById('detail-note-text').textContent = w.note;
+        } else {
+          noteBox.classList.add('hidden');
+        }
+
+        const qEl = document.getElementById('detail-quote-en');
+        qEl.innerHTML = w.quote_en ? `“${highlightCipherInQuote(w.quote_en, w.cipher)}”` : '<em>Chưa có câu thoại mẫu.</em>';
+        document.getElementById('detail-speak-quote').disabled = !w.quote_en;
+
+        updateViVisibility();
+
+        document.getElementById('detail-pos').textContent = `${state.detailIndex + 1} / ${state.filteredWords.length} · ← → chuyển từ · Esc đóng`;
+        document.getElementById('detail-prev').disabled = state.detailIndex <= 0;
+        document.getElementById('detail-next').disabled = state.detailIndex >= state.filteredWords.length - 1;
+      }
+
+      function updateViVisibility() {
+        const w = state.filteredWords[state.detailIndex];
+        if (!w) return;
+        const viBox = document.getElementById('detail-quote-vi');
+        const toggleBtn = document.getElementById('detail-toggle-vi');
+        if (!w.quote_vi) {
+          viBox.classList.remove('masked');
+          viBox.textContent = 'Chưa có bản dịch tiếng Việt.';
+          toggleBtn.disabled = true;
+          return;
+        }
+        toggleBtn.disabled = false;
+        if (state.viRevealed) {
+          viBox.classList.remove('masked');
+          viBox.textContent = w.quote_vi;
+          toggleBtn.textContent = '👁 Ẩn bản dịch';
+        } else {
+          viBox.classList.add('masked');
+          viBox.textContent = '🔒 Nhấp vào đây (hoặc nút trên) để mở bản dịch tiếng Việt';
+          toggleBtn.textContent = '👁 Hiện bản dịch';
+        }
+      }
+
+      function closeDetail() {
+        stopSpeech();
+        document.getElementById('detail-backdrop').classList.remove('open');
+        state.detailIndex = -1;
+      }
+
+      // ============================================================
+      // ADD WORD MODAL (RFID KEYCARD TOKEN)
+      // ============================================================
+      function populateBranchSelect(selected = '') {
+        const sel = document.getElementById('field-branch');
+        const defaults = ['Ramification', 'Essence', 'Catalysis', 'Protocol', 'Creation'];
+        const merged = [];
+        state.branches.concat(defaults).forEach(b => {
+          if (b && !merged.some(x => x.toLowerCase() === b.toLowerCase())) merged.push(b);
+        });
+        sel.innerHTML = merged.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('')
+          + `<option value="__NEW__">+ Tạo nhánh mới...</option>`;
+        if (selected && merged.includes(selected)) {
+          sel.value = selected;
+        } else if (state.activeBranch !== 'ALL' && merged.includes(state.activeBranch)) {
+          sel.value = state.activeBranch;
+        }
+        handleBranchSelectChange();
+      }
+
+      function handleBranchSelectChange() {
+        const isNew = document.getElementById('field-branch').value === '__NEW__';
+        document.getElementById('custom-branch-wrap').classList.toggle('hidden', !isNew);
+        document.getElementById('field-custom-branch').required = isNew;
+      }
+
+      function refreshTokenUI() {
+        const val = document.getElementById('field-token').value.trim();
+        const box = document.getElementById('token-box');
+        const status = document.getElementById('token-status');
+        if (val) {
+          box.classList.add('ready');
+          status.classList.add('ok');
+          status.textContent = '✓ Ấn tín đã nạp';
+        } else {
+          box.classList.remove('ready');
+          status.classList.remove('ok');
+          status.textContent = 'Chưa nạp ấn tín';
+        }
+      }
+
+      function showAddAlert(msg, type = 'err') {
+        const el = document.getElementById('add-alert');
+        el.className = `form-alert show ${type}`;
+        el.textContent = msg;
+      }
+
+      function clearAddAlert() {
+        const el = document.getElementById('add-alert');
+        el.className = 'form-alert';
+        el.textContent = '';
+        document.getElementById('add-force-dup').classList.add('hidden');
+        state.pendingDuplicate = false;
+      }
+
+      function openAddModal() {
+        clearAddAlert();
+        populateBranchSelect();
+        const tokenInput = document.getElementById('field-token');
+        const remCheck = document.getElementById('remember-token');
+        tokenInput.value = state.writeToken || '';
+        remCheck.checked = !!state.writeToken;
+        refreshTokenUI();
+
+        document.getElementById('add-backdrop').classList.add('open');
+
+        if (!state.apiUrl) {
+          showAddAlert('Lưu ý: Đệ chưa cắm link /exec của Apps Script. Hãy mở nút ⚙ Cài đặt để dán link trước khi lưu từ mới lên Google Sheets.', 'warn');
+        }
+
+        // Đặt con trỏ vào ô quét thẻ từ nếu trống, ngược lại nhảy thẳng ô Cipher
+        setTimeout(() => {
+          if (!tokenInput.value.trim()) tokenInput.focus();
+          else document.getElementById('field-cipher').focus();
+        }, 120);
+      }
+
+      function closeAddModal() {
+        document.getElementById('add-backdrop').classList.remove('open');
+      }
+
+      async function submitNewWord(allowDuplicate = false) {
+        clearAddAlert();
+
+        if (!isValidApiUrl(state.apiUrl)) {
+          showAddAlert('URL Apps Script không hợp lệ hoặc chưa cấu hình (chỉ chấp nhận https://script.google.com/macros/s/.../exec). Vào ⚙ Cài đặt kiểm tra lại nhé!', 'err');
+          return;
+        }
+
+        const tokenInput = document.getElementById('field-token');
+        const token = tokenInput.value.trim();
+        const remember = document.getElementById('remember-token').checked;
+
+        if (!token) {
+          const box = document.getElementById('token-box');
+          box.classList.remove('shake');
+          void box.offsetWidth;
+          box.classList.add('shake');
+          showAddAlert('Chưa có ấn tín! Chạm thẻ từ quét vào ô Ấn Tín Xác Thực rồi thử lại.', 'err');
+          tokenInput.focus();
+          return;
+        }
+
+        const branchSel = document.getElementById('field-branch').value;
+        const branch = branchSel === '__NEW__'
+          ? document.getElementById('field-custom-branch').value.trim()
+          : branchSel;
+        const cipher = document.getElementById('field-cipher').value.trim();
+        const origin = document.getElementById('field-origin').value.trim();
+        const nuance = document.getElementById('field-nuance').value.trim();
+        const quote_en = document.getElementById('field-quote-en').value.trim();
+        const quote_vi = document.getElementById('field-quote-vi').value.trim();
+        const note = document.getElementById('field-note').value.trim();
+
+        if (!branch || !cipher || !origin) {
+          showAddAlert('Vui lòng điền đủ 3 trường bắt buộc: Nhánh, Từ vựng (Cipher) và Nghĩa gốc (Origin).', 'err');
+          return;
+        }
+
+        if (remember) {
+          state.writeToken = token;
+          store.set(KEYS.WRITE_TOKEN, token);
+        } else {
+          state.writeToken = '';
+          store.remove(KEYS.WRITE_TOKEN);
+        }
+
+        const submitBtn = document.getElementById('add-submit');
+        const dupBtn = document.getElementById('add-force-dup');
+        submitBtn.disabled = true;
+        dupBtn.disabled = true;
+        submitBtn.textContent = 'Đang khắc vào Sheet...';
+
+        try {
+          const res = await fetch(state.apiUrl, {
+            method: 'POST',
+            referrerPolicy: 'no-referrer',
+            // BẮT BUỘC text/plain để né lỗi CORS preflight với Google Apps Script
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              token,
+              branch,
+              cipher,
+              origin,
+              nuance,
+              quote_en,
+              quote_vi,
+              note,
+              allowDuplicate
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          if (!data.ok) {
+            if (data.duplicate) {
+              state.pendingDuplicate = true;
+              showAddAlert(data.error || `Từ "${cipher}" đã tồn tại trên Google Sheets.`, 'warn');
+              dupBtn.classList.remove('hidden');
+              return;
+            }
+            if ((data.error || '').toLowerCase().includes('token')) {
+              const box = document.getElementById('token-box');
+              box.classList.remove('shake');
+              void box.offsetWidth;
+              box.classList.add('shake');
+              tokenInput.focus();
+              tokenInput.select();
+            }
+            showAddAlert(data.error || 'Không thể lưu từ mới.', 'err');
+            return;
+          }
+
+          // Thêm thẳng vào state + localStorage để hiển thị tức thời
+          const newEntry = data.data || {
+            row: data.row || state.words.length + 2,
+            branch, cipher, origin, nuance, quote_en, quote_vi, note
+          };
+          state.words.push(newEntry);
+          state.updatedAt = new Date().toISOString();
+          state.sourceMode = 'live';
+          state.highlightCipherKey = newEntry.cipher.toLowerCase();
+          recomputeBranches();
+          saveCache();
+
+          // Chuyển sang tab từ vựng & làm sạch form (giữ lại nhánh và token nếu ghi nhớ)
+          state.activeTab = 'words';
+          switchTab('words');
+          renderAll();
+
+          document.getElementById('field-cipher').value = '';
+          document.getElementById('field-origin').value = '';
+          document.getElementById('field-nuance').value = '';
+          document.getElementById('field-quote-en').value = '';
+          document.getElementById('field-quote-vi').value = '';
+          document.getElementById('field-note').value = '';
+          document.getElementById('field-custom-branch').value = '';
+
+          closeAddModal();
+          showToast(
+            data.message || `Đã khắc "${newEntry.cipher}" vào nhánh ${newEntry.branch}!` +
+            (data.branchAddedToDropdown ? ' (Đã tự thêm nhánh mới vào dropdown Sheet)' : ''),
+            'ok',
+            4200
+          );
+        } catch (err) {
+          showAddAlert(`Lỗi kết nối tới Apps Script: ${err.message || err}. Hãy kiểm tra URL /exec và quyền truy cập "Bất kỳ ai".`, 'err');
+        } finally {
+          submitBtn.disabled = false;
+          dupBtn.disabled = false;
+          submitBtn.textContent = 'Lưu vào Google Sheets';
+        }
+      }
+
+      // ============================================================
+      // SETTINGS MODAL
+      // ============================================================
+      function openSettingsModal() {
+        document.getElementById('setting-api-url').value = state.apiUrl || '';
+        document.getElementById('setting-read-token').value = state.readToken || '';
+        document.getElementById('setting-voice').value = state.prefs.voiceLang || 'en-US';
+        document.getElementById('setting-splash').checked = state.prefs.splashEnabled !== false;
+        document.getElementById('setting-hide-vi').checked = !!state.prefs.hideViByDefault;
+        const alertBox = document.getElementById('settings-alert');
+        alertBox.className = 'form-alert';
+        alertBox.textContent = '';
+        document.getElementById('settings-backdrop').classList.add('open');
+      }
+
+      function closeSettingsModal() {
+        document.getElementById('settings-backdrop').classList.remove('open');
+      }
+
+      async function saveSettings() {
+        const urlVal = document.getElementById('setting-api-url').value.trim();
+        const readVal = document.getElementById('setting-read-token').value.trim();
+        const alertBox = document.getElementById('settings-alert');
+
+        if (urlVal && /\/dev(?:[?#].*)?$/i.test(urlVal)) {
+          alertBox.className = 'form-alert show warn';
+          alertBox.textContent = 'URL này có đuôi /dev (bản nháp). Hãy copy URL Ứng dụng web có đuôi /exec trong mục Quản lý các bản triển khai!';
+          return;
+        }
+
+        if (urlVal && !isValidApiUrl(urlVal)) {
+          alertBox.className = 'form-alert show err';
+          alertBox.textContent = 'URL không hợp lệ! Chỉ chấp nhận đúng định dạng https://script.google.com/macros/s/.../exec để tránh gửi nhầm token sang địa chỉ khác.';
+          return;
+        }
+
+        state.apiUrl = urlVal;
+        state.readToken = readVal;
+        state.prefs.voiceLang = document.getElementById('setting-voice').value;
+        state.prefs.splashEnabled = document.getElementById('setting-splash').checked;
+        state.prefs.hideViByDefault = document.getElementById('setting-hide-vi').checked;
+
+        if (urlVal) store.set(KEYS.API_URL, urlVal);
+        else store.remove(KEYS.API_URL);
+
+        if (readVal) store.set(KEYS.READ_TOKEN, readVal);
+        else store.remove(KEYS.READ_TOKEN);
+
+        savePrefs();
+        updateStatusUI();
+
+        if (urlVal) {
+          alertBox.className = 'form-alert show ok';
+          alertBox.textContent = 'Đang kiểm tra và đồng bộ dữ liệu từ Google Sheets...';
+          const ok = await syncFromSheet({ silent: true });
+          if (ok) {
+            closeSettingsModal();
+            showToast(`Kết nối thành công! Đã kéo ${state.words.length} từ về máy.`, 'ok');
+          } else {
+            alertBox.className = 'form-alert show err';
+            alertBox.textContent = 'Chưa gọi được API. Kiểm tra lại đường link /exec và chắc chắn mục "Người có quyền truy cập" đặt là "Bất kỳ ai".';
+          }
+        } else {
+          closeSettingsModal();
+          showToast('Đã lưu cài đặt (chế độ ngoại tuyến).', 'gold');
+        }
+      }
+
+      // ============================================================
+      // TABS & SPLASH
+      // ============================================================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.getElementById('tab-words').classList.toggle('active', tab === 'words');
+        document.getElementById('tab-topology').classList.toggle('active', tab === 'topology');
+        document.getElementById('view-words').classList.toggle('hidden', tab !== 'words');
+        document.getElementById('view-topology').classList.toggle('hidden', tab !== 'topology');
+      }
+
+      function playSplash(force = false) {
+        const el = document.getElementById('splash-screen');
+        let splashSeen = false;
+        try { splashSeen = sessionStorage.getItem(KEYS.SPLASH_SEEN) === '1'; } catch (_) {}
+        if (!force && (!state.prefs.splashEnabled || splashSeen)) {
+          el.classList.add('hidden');
+          return;
+        }
+        try { sessionStorage.setItem(KEYS.SPLASH_SEEN, '1'); } catch (_) {}
+        if (state.splashTimer) clearTimeout(state.splashTimer);
+
+        el.classList.remove('hidden', 'playing');
+        void el.offsetWidth; // trigger reflow to replay SVG animation
+        el.classList.add('playing');
+
+        state.splashTimer = setTimeout(() => {
+          hideSplash();
+        }, 2800);
+      }
+
+      function hideSplash() {
+        if (state.splashTimer) {
+          clearTimeout(state.splashTimer);
+          state.splashTimer = null;
+        }
+        document.getElementById('splash-screen').classList.add('hidden');
+      }
+
+      // ============================================================
+      // EVENT LISTENERS
+      // ============================================================
+      function bindEvents() {
+        // Splash skip & replay
+        document.getElementById('splash-screen').addEventListener('click', hideSplash);
+        document.getElementById('skip-splash-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideSplash();
+        });
+        document.getElementById('replay-splash-btn').addEventListener('click', () => playSplash(true));
+
+        // Tabs
+        document.getElementById('tab-words').addEventListener('click', () => switchTab('words'));
+        document.getElementById('tab-topology').addEventListener('click', () => switchTab('topology'));
+
+        // Top actions
+        document.getElementById('sync-btn').addEventListener('click', () => syncFromSheet());
+        document.getElementById('add-btn').addEventListener('click', openAddModal);
+        document.getElementById('settings-btn').addEventListener('click', openSettingsModal);
+        document.getElementById('status-btn').addEventListener('click', openSettingsModal);
+        document.getElementById('banner-connect-btn').addEventListener('click', openSettingsModal);
+
+        // Search & controls
+        const searchInput = document.getElementById('search-input');
+        const searchClear = document.getElementById('search-clear');
+        searchInput.addEventListener('input', () => {
+          state.searchQuery = searchInput.value;
+          searchClear.classList.toggle('show', searchInput.value.length > 0);
+          renderWords();
+        });
+        searchClear.addEventListener('click', () => {
+          searchInput.value = '';
+          state.searchQuery = '';
+          searchClear.classList.remove('show');
+          renderWords();
+          searchInput.focus();
+        });
+
+        const sortSel = document.getElementById('sort-select');
+        sortSel.value = state.prefs.sortMode || 'sheet';
+        sortSel.addEventListener('change', () => {
+          state.prefs.sortMode = sortSel.value;
+          savePrefs();
+          renderWords();
+        });
+
+        document.getElementById('quiz-toggle-btn').addEventListener('click', () => {
+          state.prefs.quizHideOrigin = !state.prefs.quizHideOrigin;
+          savePrefs();
+          renderWords();
+        });
+
+        document.getElementById('view-table-btn').addEventListener('click', () => {
+          state.prefs.viewMode = 'table';
+          savePrefs();
+          renderWords();
+        });
+        document.getElementById('view-cards-btn').addEventListener('click', () => {
+          state.prefs.viewMode = 'cards';
+          savePrefs();
+          renderWords();
+        });
+
+        // Detail modal events
+        document.getElementById('detail-close').addEventListener('click', closeDetail);
+        document.getElementById('detail-backdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'detail-backdrop') closeDetail();
+        });
+        document.getElementById('detail-prev').addEventListener('click', () => {
+          if (state.detailIndex > 0) openDetail(state.detailIndex - 1);
+        });
+        document.getElementById('detail-next').addEventListener('click', () => {
+          if (state.detailIndex < state.filteredWords.length - 1) openDetail(state.detailIndex + 1);
+        });
+        document.getElementById('detail-speak-word').addEventListener('click', (e) => {
+          const w = state.filteredWords[state.detailIndex];
+          if (w) speakText(w.cipher, null, '');
+        });
+        document.getElementById('detail-speak-quote').addEventListener('click', (e) => {
+          const w = state.filteredWords[state.detailIndex];
+          if (w && w.quote_en) speakText(w.quote_en, e.currentTarget, '⏹ Dừng đọc');
+        });
+        document.getElementById('detail-toggle-vi').addEventListener('click', () => {
+          state.viRevealed = !state.viRevealed;
+          updateViVisibility();
+        });
+        document.getElementById('detail-quote-vi').addEventListener('click', () => {
+          if (!state.viRevealed) {
+            state.viRevealed = true;
+            updateViVisibility();
+          }
+        });
+        document.getElementById('detail-copy-btn').addEventListener('click', () => {
+          const w = state.filteredWords[state.detailIndex];
+          if (!w) return;
+          const text = `[${w.branch}] ${w.cipher} — ${w.origin}\nNgữ cảnh: ${w.nuance}\nThoại: "${w.quote_en}"\nDịch: ${w.quote_vi}` + (w.note ? `\nGhi chú: ${w.note}` : '');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+              .then(() => showToast(`Đã chép thẻ từ "${w.cipher}"!`, 'ok'))
+              .catch(() => showToast('Trình duyệt chặn copy tự động trên trang này.', 'warn'));
+          } else {
+            showToast('Trình duyệt chặn copy tự động trên file://.', 'warn');
+          }
+        });
+
+        // Add modal events
+        document.getElementById('add-close').addEventListener('click', closeAddModal);
+        document.getElementById('add-cancel').addEventListener('click', closeAddModal);
+        document.getElementById('add-backdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'add-backdrop') closeAddModal();
+        });
+        document.getElementById('field-branch').addEventListener('change', handleBranchSelectChange);
+        document.getElementById('add-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          submitNewWord(false);
+        });
+        document.getElementById('add-force-dup').addEventListener('click', () => submitNewWord(true));
+
+        // RFID token scanner ergonomics: chặn Enter tự submit form & nhảy thẳng sang ô Cipher
+        const tokenField = document.getElementById('field-token');
+        tokenField.addEventListener('input', refreshTokenUI);
+        tokenField.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            refreshTokenUI();
+            if (tokenField.value.trim()) {
+              const box = document.getElementById('token-box');
+              box.style.animation = 'pulseGold 0.7s ease';
+              setTimeout(() => { box.style.animation = ''; }, 750);
+              document.getElementById('field-cipher').focus();
+            }
+          }
+        });
+        document.getElementById('toggle-token-vis').addEventListener('click', () => {
+          tokenField.type = tokenField.type === 'password' ? 'text' : 'password';
+        });
+
+        // Settings modal events
+        document.getElementById('settings-close').addEventListener('click', closeSettingsModal);
+        document.getElementById('settings-cancel').addEventListener('click', closeSettingsModal);
+        document.getElementById('settings-backdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'settings-backdrop') closeSettingsModal();
+        });
+        document.getElementById('settings-save').addEventListener('click', saveSettings);
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify({
+            exportedAt: new Date().toISOString(),
+            words: state.words,
+            topology: state.topology
+          }, null, 2)], { type: 'application/json;charset=utf-8' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `YoCorp_Cipher_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          showToast('Đã xuất file JSON sao lưu!', 'ok');
+        });
+        document.getElementById('reset-seed-btn').addEventListener('click', () => {
+          store.remove(KEYS.CACHE);
+          state.words = JSON.parse(JSON.stringify(SEED.words));
+          state.topology = JSON.parse(JSON.stringify(SEED.topology));
+          state.updatedAt = '';
+          state.sourceMode = 'seed';
+          recomputeBranches();
+          renderAll();
+          closeSettingsModal();
+          showToast('Đã khôi phục bản lưu gốc 115 từ & 10 mục Topology.', 'gold');
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target.tagName || '').toLowerCase();
+          const inInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+
+          if (e.key === 'Escape') {
+            if (!document.getElementById('splash-screen').classList.contains('hidden')) {
+              hideSplash();
+              return;
+            }
+            if (document.getElementById('detail-backdrop').classList.contains('open')) closeDetail();
+            else if (document.getElementById('add-backdrop').classList.contains('open')) closeAddModal();
+            else if (document.getElementById('settings-backdrop').classList.contains('open')) closeSettingsModal();
+            return;
+          }
+
+          if (document.getElementById('detail-backdrop').classList.contains('open')) {
+            if (e.key === 'ArrowLeft' && state.detailIndex > 0) openDetail(state.detailIndex - 1);
+            if (e.key === 'ArrowRight' && state.detailIndex < state.filteredWords.length - 1) openDetail(state.detailIndex + 1);
+            return;
+          }
+
+          if (!inInput && e.key === '/' && state.activeTab === 'words') {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+      }
+
+      // ============================================================
+      // BOOT
+      // ============================================================
+      loadInitialData();
+      bindEvents();
+      renderAll();
+      playSplash(false);
+
+      // Tự đồng bộ nền nếu đã lưu link /exec trước đó
+      if (state.apiUrl) {
+        syncFromSheet({ silent: true });
+      }
+    })();
+  </script>
+</body>
+</html>
