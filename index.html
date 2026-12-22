@@ -1304,7 +1304,15 @@
 
     .hidden { display: none !important; }
   </style>
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#110e05">
+<link rel="apple-touch-icon" href="./icon-192.png">
 </head>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
 <body>
 
   <!-- ==================== SPLASH SCREEN (Kế thừa YoSplash.html) ==================== -->
